@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Ajuda Aprendiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   CSS VARIABLES — OFFICIAL PALETTE
+══════════════════════════════════════════ */
+:root{
+  --bg:#050c1a;
+  --bg2:#111232;
+  --card:#151a3a;
+  --card2:#111232;
+  --accent:#4b3bfe;
+  --accent2:#6857ff;
+  --accent3:#a391ff;
+  --muted:#a3a3a3;
+  --muted2:rgba(163,163,163,0.55);
+  --text:#f4f4ff;
+  --border:rgba(75,59,254,0.35);
+  --border2:rgba(255,255,255,0.12);
+  --glow:rgba(75,59,254,0.5);
+  --error:#ef4444;
+  --error-glow:rgba(239,68,68,0.45);
+  --success:#22c55e;
+  --success-glow:rgba(34,197,94,0.45);
+  --yellow:#ffd600;
+  --radius:14px;
+  --radius-lg:20px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Exo 2',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px;}
+
+/* Scan line overlay */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.015) 3px,rgba(0,0,0,0.015) 4px);
+  pointer-events:none;z-index:9999;
+}
+
+/* ══ SCREENS ══ */
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ══ APP SHELL ══ */
+#app{height:100vh;height:100dvh;}
+
+/* ══ HEADER ══ */
+.header{
+  background:rgba(11,16,36,0.95);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 20px rgba(75,59,254,0.12);
+}
+.logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px;letter-spacing:1.5px;text-transform:uppercase;}
+.logo-icon{
+  width:30px;height:30px;background:linear-gradient(135deg,var(--accent),#2a1fcc);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;
+  box-shadow:0 0 16px var(--glow);
+  animation:pulse-accent 2.5s infinite;
+}
+.logo-text{background:linear-gradient(90deg,#fff 50%,var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+@keyframes pulse-accent{0%,100%{box-shadow:0 0 10px var(--glow);}50%{box-shadow:0 0 24px var(--glow),0 0 50px rgba(75,59,254,0.18);}}
+
+.header-right{display:flex;align-items:center;gap:12px;}
+.xp-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(75,59,254,0.18);border:1px solid rgba(75,59,254,0.45);
+  border-radius:99px;padding:4px 12px;font-size:11px;font-weight:700;
+  color:var(--accent3);letter-spacing:0.5px;
+  box-shadow:0 0 12px rgba(75,59,254,0.15);
+}
+.notif-btn{position:relative;cursor:pointer;font-size:19px;line-height:1;transition:transform 0.2s;}
+.notif-btn:hover{transform:scale(1.1);}
+.notif-badge{
+  position:absolute;top:-4px;right:-4px;width:16px;height:16px;
+  background:var(--accent);border-radius:50%;font-size:9px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 8px var(--glow);
+}
+.avatar{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--accent),#2a1fcc);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:12px;cursor:pointer;flex-shrink:0;
+  box-shadow:0 0 12px rgba(75,59,254,0.3);
+  font-family:'Rajdhani',sans-serif;
+  border:1px solid rgba(75,59,254,0.4);
+}
+
+/* ══ SCROLL ══ */
+.scroll{flex:1;overflow-y:auto;padding:16px 16px 90px;scrollbar-width:thin;}
+
+/* ══ BOTTOM NAV ══ */
+.bottom-nav{
+  background:rgba(11,16,36,0.97);border-top:1px solid var(--border);
+  display:flex;padding:6px 0 calc(env(safe-area-inset-bottom, 0px) + 8px);
+  flex-shrink:0;position:sticky;bottom:0;z-index:50;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 -1px 20px rgba(75,59,254,0.1);
+}
+.nav-btn{
+  flex:1;background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:4px 2px;position:relative;
+  -webkit-tap-highlight-color:transparent;
+  min-width:0;
+}
+.nav-icon{font-size:17px;transition:transform 0.2s;}
+.nav-btn:hover .nav-icon,.nav-btn:active .nav-icon{transform:scale(1.2);}
+.nav-label{font-size:7.5px;font-weight:700;font-family:'Exo 2',sans-serif;letter-spacing:0.5px;color:var(--muted);transition:color 0.2s;text-transform:uppercase;white-space:nowrap;}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 6px var(--accent));}
+.nav-btn.active .nav-label{color:var(--accent3);}
+.nav-btn.active::after{content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--accent);border-radius:99px;box-shadow:0 0 8px var(--accent);}
+
+/* ══ TABS ══ */
+.tab{display:none;}.tab.active{display:block;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══ SECTION TITLES ══ */
+.section-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:#ffffff;}
+.section-title::before{content:'';width:3px;height:16px;background:var(--accent);border-radius:2px;box-shadow:0 0 10px var(--glow);flex-shrink:0;}
+.section-sub{font-size:11px;color:var(--muted);margin-bottom:14px;letter-spacing:0.3px;}
+
+/* ══ CARDS ══ */
+.card{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);
+  padding:14px;margin-bottom:10px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 2px 12px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(75,59,254,0.08) inset;
+}
+.card-highlight{
+  border-radius:var(--radius-lg);padding:18px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(75,59,254,0.18),rgba(17,18,50,0.75));
+  border:1px solid rgba(75,59,254,0.4);
+  box-shadow:0 0 30px rgba(75,59,254,0.12), 0 4px 20px rgba(0,0,0,0.3);
+}
+.card-highlight::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0.9;
+}
+
+/* ══ GLASSMORPHISM ══ */
+.glass{
+  background:rgba(21,26,58,0.7);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(75,59,254,0.22);
+  border-radius:var(--radius);
+}
+
+/* ══ PROGRESS BAR ══ */
+.prog-wrap{background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);position:relative;}
+.prog-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:6px;border-radius:99px;background:rgba(255,255,255,0.4);filter:blur(2px);}
+
+/* ══ XP BAR ══ */
+.xp-bar-wrap{background:rgba(75,59,254,0.1);border:1px solid rgba(75,59,254,0.2);border-radius:99px;height:6px;overflow:hidden;}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:99px;transition:width 1s ease;box-shadow:0 0 8px var(--glow);}
+
+/* ══ LEVEL BADGE ══ */
+.level-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(75,59,254,0.15);border:1px solid rgba(75,59,254,0.35);border-radius:99px;padding:3px 10px;font-size:10px;font-weight:700;color:var(--accent3);letter-spacing:0.5px;}
+
+/* ══ MODULE CARD ══ */
+.mod-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);
+  padding:13px 12px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:12px;
+  transition:all 0.2s;
+}
+.mod-card:hover{border-color:rgba(75,59,254,0.55);transform:translateX(2px);background:rgba(21,26,58,0.95);box-shadow:0 0 18px rgba(75,59,254,0.1);}
+.mod-card:active{transform:scale(0.98);}
+.mod-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.mod-info{flex:1;min-width:0;}
+.mod-title{font-size:13px;font-weight:700;margin-bottom:2px;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px;}
+.mod-desc{font-size:10px;color:var(--muted);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mod-arrow{font-size:16px;color:var(--muted2);flex-shrink:0;}
+
+/* ══ RANK CARD ══ */
+.rank-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;transition:all 0.2s;}
+.rank-card.me{background:rgba(75,59,254,0.13);border-color:rgba(75,59,254,0.45);box-shadow:0 0 20px rgba(75,59,254,0.15);}
+.rank-av{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex-shrink:0;font-family:'Rajdhani',sans-serif;}
+.me-badge{font-size:8px;background:var(--accent);color:#fff;padding:2px 6px;border-radius:99px;font-weight:800;margin-left:5px;box-shadow:0 0 6px var(--glow);}
+
+/* ══ NOTIF PANEL ══ */
+.notif-panel{background:rgba(17,18,50,0.99);border-bottom:1px solid var(--border);max-height:280px;overflow-y:auto;backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.notif-item{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.03);display:flex;gap:10px;cursor:pointer;transition:background 0.15s;}
+.notif-item:hover{background:rgba(75,59,254,0.04);}
+.notif-item.unread{background:rgba(75,59,254,0.06);}
+.notif-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:5px;box-shadow:0 0 6px var(--accent);}
+
+/* ══ MODAL ══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;animation:fadeIn 0.2s;backdrop-filter:blur(8px);}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{
+  background:#111232;border:1px solid rgba(75,59,254,0.4);border-radius:var(--radius-lg);
+  padding:24px;max-width:400px;width:100%;animation:slideUp 0.25s ease;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 50px rgba(75,59,254,0.15);
+}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══ TOGGLE ══ */
+.toggle{width:42px;height:24px;border-radius:99px;cursor:pointer;position:relative;transition:background 0.25s;flex-shrink:0;}
+.toggle-knob{position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;transition:left 0.25s;}
+
+/* ══ VIDEO CARD ══ */
+.video-card{
+  background:rgba(21,26,58,0.75);border:1px solid var(--border2);border-radius:var(--radius-sm);
+  padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  transition:all 0.2s;
+}
+.video-card:hover{border-color:rgba(75,59,254,0.5);background:rgba(75,59,254,0.09);box-shadow:0 0 16px rgba(75,59,254,0.08);}
+.play-btn{width:40px;height:40px;border-radius:10px;background:rgba(75,59,254,0.2);border:1px solid rgba(75,59,254,0.4);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+
+/* ══ FORMULA ══ */
+.formula{background:rgba(75,59,254,0.1);border:1px solid rgba(75,59,254,0.3);border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:13px;font-weight:600;font-family:'Share Tech Mono',monospace;line-height:1.5;color:var(--accent3);box-shadow:0 0 16px rgba(75,59,254,0.07) inset;}
+
+/* ══ QUIZ ══ */
+.quiz-opt{
+  background:rgba(21,26,58,0.85);border:1.5px solid rgba(255,255,255,0.12);border-radius:11px;
+  padding:12px 14px;margin-bottom:9px;cursor:pointer;font-size:13px;font-weight:600;
+  transition:all 0.18s;display:flex;align-items:center;gap:10px;
+  color:var(--text);
+}
+.quiz-opt::before{content:'';width:20px;height:20px;border-radius:50%;border:2px solid var(--muted2);flex-shrink:0;transition:all 0.2s;}
+.quiz-opt:hover{border-color:rgba(75,59,254,0.55);background:rgba(75,59,254,0.1);box-shadow:0 0 14px rgba(75,59,254,0.1);}
+.quiz-opt:hover::before{border-color:var(--accent);}
+/* Correct: modern green */
+.quiz-opt.correct{
+  background:rgba(34,197,94,0.12);
+  border-color:#22c55e;
+  color:#86efac;
+  box-shadow:0 0 20px rgba(34,197,94,0.2), 0 0 8px rgba(34,197,94,0.1) inset;
+  animation:correctPop 0.35s ease;
+}
+.quiz-opt.correct::before{background:#22c55e;border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,0.6);}
+@keyframes correctPop{0%{transform:scale(0.98);}60%{transform:scale(1.02);}100%{transform:scale(1);}}
+/* Wrong: modern red */
+.quiz-opt.wrong{
+  background:rgba(239,68,68,0.11);
+  border-color:#ef4444;
+  color:#fca5a5;
+  box-shadow:0 0 20px rgba(239,68,68,0.18), 0 0 8px rgba(239,68,68,0.08) inset;
+  animation:wrongShake 0.4s ease;
+}
+.quiz-opt.wrong::before{background:#ef4444;border-color:#ef4444;box-shadow:0 0 10px rgba(239,68,68,0.6);}
+@keyframes wrongShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+.quiz-opt.disabled{cursor:default;pointer-events:none;}
+
+/* ══ DICAS ══ */
+.dica-hero{
+  background:linear-gradient(135deg,rgba(75,59,254,0.18),rgba(21,26,58,0.7));
+  border:1px solid rgba(75,59,254,0.38);border-radius:var(--radius-lg);
+  padding:24px 20px;text-align:center;cursor:pointer;margin-bottom:8px;
+  transition:all 0.2s;position:relative;overflow:hidden;
+  box-shadow:0 0 24px rgba(75,59,254,0.1);
+}
+.dica-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.dica-hero:hover{transform:scale(1.01);border-color:rgba(75,59,254,0.6);box-shadow:0 0 32px rgba(75,59,254,0.2);}
+.dica-small{
+  background:var(--card);border:1px solid var(--border2);border-radius:11px;
+  padding:11px 13px;margin-bottom:7px;font-size:12px;font-weight:600;line-height:1.5;
+  cursor:pointer;transition:all 0.15s;color:var(--text);
+}
+.dica-small:hover,.dica-small.active{background:rgba(75,59,254,0.1);border-color:rgba(75,59,254,0.45);box-shadow:0 0 14px rgba(75,59,254,0.08);}
+
+/* ══ CERT CARD ══ */
+.cert-card{border-radius:var(--radius);padding:14px;margin-bottom:10px;transition:transform 0.15s;}
+.cert-card:hover{transform:scale(1.01);}
+.cert-locked{opacity:0.35;filter:grayscale(1);}
+
+/* ══ PODIUM ══ */
+.podium-block{flex:1;display:flex;flex-direction:column;align-items:center;}
+.podium-bar{width:100%;display:flex;align-items:flex-start;justify-content:center;border-radius:6px 6px 0 0;padding-top:8px;font-size:13px;font-weight:900;color:#fff;}
+
+/* ══ MENTOR MSG ══ */
+.mentor-msg-box{background:rgba(0,0,0,0.25);border:1px solid rgba(75,59,254,0.22);border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.6;font-style:italic;color:rgba(240,240,255,0.85);margin-bottom:10px;}
+textarea{width:100%;background:rgba(17,18,50,0.8);border:1px solid var(--border2);border-radius:10px;padding:11px 12px;color:var(--text);font-size:12px;font-family:'Exo 2',sans-serif;outline:none;resize:none;height:82px;box-sizing:border-box;transition:border-color 0.2s;}
+textarea:focus{border-color:rgba(75,59,254,0.4);}
+textarea::placeholder{color:var(--muted2);}
+
+/* ══ MEDAL ══ */
+.medal{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid;}
+.medal.gold{border-color:var(--yellow);background:rgba(255,214,0,0.1);}
+.medal.silver{border-color:#aaa;background:rgba(170,170,170,0.1);}
+.medal.bronze{border-color:#cd7f32;background:rgba(205,127,50,0.1);}
+
+/* ══ STREAK ══ */
+.streak-fire{font-size:13px;display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#FF8C00;}
+
+/* ══ TECH LINES ══ */
+.tech-line{position:relative;}
+.tech-line::after{content:'';position:absolute;bottom:-8px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--accent),transparent);}
+
+/* ══ STAT MINI ══ */
+.stat-mini{background:var(--card);border-radius:var(--radius-sm);padding:12px 10px;text-align:center;border:1px solid var(--border2);box-shadow:0 2px 10px rgba(0,0,0,0.2);}
+.aprendiz-status{font-size:9px;font-weight:800;padding:3px 8px;border-radius:99px;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* ══ UTILS ══ */
+.flex{display:flex;}.flex-col{flex-direction:column;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}.justify-center{justify-content:center;}.gap-6{gap:6px;}.gap-8{gap:8px;}.gap-10{gap:10px;}.gap-12{gap:12px;}.gap-16{gap:16px;}
+.text-accent{color:var(--accent3)!important;}.text-muted{color:var(--muted)!important;}.text-green{color:var(--success)!important;}.text-error{color:var(--error)!important;}
+.fw-700{font-weight:700;}.fw-800{font-weight:800;}.fw-900{font-weight:900;}
+.fs-9{font-size:9px;}.fs-10{font-size:10px;}.fs-11{font-size:11px;}.fs-12{font-size:12px;}.fs-13{font-size:13px;}.fs-14{font-size:14px;}.fs-16{font-size:16px;}
+.mt-4{margin-top:4px;}.mt-8{margin-top:8px;}.mt-12{margin-top:12px;}.mt-14{margin-top:14px;}.mt-16{margin-top:16px;}
+.mb-4{margin-bottom:4px;}.mb-6{margin-bottom:6px;}.mb-8{margin-bottom:8px;}.mb-10{margin-bottom:10px;}.mb-12{margin-bottom:12px;}.mb-14{margin-bottom:14px;}.mb-16{margin-bottom:16px;}
+.label-section{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.label-section::before{content:'';width:12px;height:1px;background:var(--accent);}
+.w-full{width:100%;}
+.btn-sm{border:none;border-radius:8px;padding:7px 12px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Exo 2',sans-serif;transition:all 0.2s;letter-spacing:0.5px;text-transform:uppercase;}
+.btn-sm:hover{opacity:0.85;transform:translateY(-1px);}
+.btn-sm:active{transform:scale(0.97);}
+.hidden{display:none!important;}
+.mono{font-family:'Share Tech Mono',monospace;}
+.p-12{padding:12px;}.p-16{padding:16px;}
+
+/* ══ BUTTONS ══ */
+.btn-primary{
+  width:100%;background:linear-gradient(135deg,var(--accent),#2a1fcc);border:none;
+  border-radius:var(--radius-sm);padding:14px;color:#fff;font-size:14px;font-weight:700;
+  font-family:'Exo 2',sans-serif;cursor:pointer;margin-top:8px;transition:all 0.2s;
+  letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 20px rgba(75,59,254,0.35);
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.08),transparent);pointer-events:none;}
+.btn-primary:hover{box-shadow:0 4px 30px rgba(75,59,254,0.55);transform:translateY(-1px);}
+.btn-primary:active{transform:scale(0.98);}
+.btn-secondary{
+  width:100%;background:rgba(17,18,50,0.8);border:1px solid var(--border2);
+  border-radius:var(--radius-sm);padding:13px;color:var(--muted);font-size:13px;font-weight:600;
+  font-family:'Exo 2',sans-serif;cursor:pointer;margin-top:8px;transition:all 0.2s;letter-spacing:0.5px;
+}
+.btn-secondary:hover{border-color:rgba(75,59,254,0.35);color:var(--text);}
+
+/* ══ FORM ══ */
+.field-group{margin-bottom:16px;}
+.field-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.field-label::before{content:'';width:3px;height:10px;background:var(--accent);border-radius:2px;}
+.field-input{
+  width:100%;background:rgba(17,18,50,0.9);border:1px solid rgba(75,59,254,0.2);
+  border-radius:var(--radius-sm);padding:13px 16px;color:var(--text);font-size:14px;
+  font-family:'Exo 2',sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.field-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(75,59,254,0.12);}
+.field-input::placeholder{color:var(--muted2);}
+
+/* ══ GAME CANVAS CONTAINER ══ */
+#game-container{position:fixed;inset:0;background:#050c1a;z-index:300;display:none;flex-direction:column;}
+#game-container.active{display:flex;}
+#gameCanvas{flex:1;width:100%;display:block;}
+.game-hud{
+  background:rgba(5,12,26,0.95);border-top:1px solid var(--border);
+  padding:8px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;
+}
+.game-hud-item{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);}
+.game-hud-item span{color:var(--accent3);font-weight:700;font-size:13px;}
+.game-controls{
+  display:flex;justify-content:center;align-items:center;
+  padding:8px 12px 12px;gap:8px;background:rgba(5,12,26,0.97);
+  border-top:1px solid var(--border);
+}
+.game-btn{
+  background:rgba(75,59,254,0.15);border:1px solid rgba(75,59,254,0.35);
+  border-radius:10px;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;
+  padding:12px 18px;font-family:'Exo 2',sans-serif;text-transform:uppercase;letter-spacing:0.5px;
+  transition:all 0.15s;-webkit-tap-highlight-color:transparent;
+  min-width:56px;min-height:48px;display:flex;align-items:center;justify-content:center;
+  user-select:none;-webkit-user-select:none;
+}
+.game-btn:hover,.game-btn:active{background:rgba(75,59,254,0.3);transform:scale(0.95);}
+.game-btn.danger{background:rgba(224,48,74,0.2);border-color:var(--error);}
+.game-btn.jump-btn{min-width:80px;background:rgba(75,59,254,0.25);}
+
+/* ══ ANIMATIONS ══ */
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+@keyframes popIn{0%{transform:scale(0.5);opacity:0;}80%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 8px var(--glow);}50%{box-shadow:0 0 20px var(--glow),0 0 40px rgba(75,59,254,0.15);}}
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.anim-shake{animation:shake 0.4s ease;}
+.anim-pop{animation:popIn 0.4s ease;}
+.anim-glow{animation:glow-pulse 2s infinite;}
+
+/* ══ PARTICLES ══ */
+.particle{position:fixed;pointer-events:none;font-size:14px;z-index:9998;animation:particleFly 1s ease forwards;}
+@keyframes particleFly{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-80px) scale(0);opacity:0;}}
+
+/* ══ CHIP ══ */
+.chip{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;}
+
+/* ══ LOGIN ══ */
+#login{
+  align-items:center;justify-content:center;padding:32px 20px;
+  position:relative;overflow:hidden;background:var(--bg);
+  min-height:100vh;min-height:100dvh;
+}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 15%,rgba(75,59,254,0.2),transparent 60%),radial-gradient(ellipse at 20% 85%,rgba(75,59,254,0.12),transparent 50%);pointer-events:none;}
+.login-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(75,59,254,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(75,59,254,0.05) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.login-logo{
+  width:76px;height:76px;background:linear-gradient(135deg,var(--accent),#2a1fcc);
+  border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;
+  margin-bottom:20px;animation:float 3s ease-in-out infinite;
+  box-shadow:0 0 40px rgba(75,59,254,0.5),0 0 80px rgba(75,59,254,0.2),inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.login-title{
+  font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;text-align:center;
+  margin-bottom:4px;letter-spacing:2px;text-transform:uppercase;
+  background:linear-gradient(90deg,#fff 40%,var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.login-sub{font-size:11px;color:var(--muted);text-align:center;margin-bottom:32px;letter-spacing:0.5px;}
+.login-form{width:100%;max-width:360px;}
+.login-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;}
+.login-hint span{color:var(--accent3);cursor:pointer;font-weight:700;}
+
+/* ══ ONBOARD ══ */
+#onboard{padding:28px 16px 100px;background:var(--bg);}
+.onboard-title{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;}
+.onboard-sub{font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.setor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;}
+.setor-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);
+  padding:14px 12px;cursor:pointer;transition:all 0.2s;
+}
+.setor-card:hover{border-color:rgba(75,59,254,0.5);background:rgba(21,26,58,0.95);}
+.setor-card.sel{border-color:var(--accent);background:rgba(75,59,254,0.14);box-shadow:0 0 24px rgba(75,59,254,0.2);}
+.setor-card-icon{font-size:24px;margin-bottom:6px;}
+.setor-card-name{font-size:12px;font-weight:700;line-height:1.3;}
+.setor-person{font-size:9px;color:var(--muted);margin-top:2px;}
+.btn-onboard{
+  width:100%;background:linear-gradient(135deg,var(--accent),#2a1fcc);border:none;
+  border-radius:var(--radius-sm);padding:14px;color:#fff;font-size:14px;font-weight:700;
+  font-family:'Exo 2',sans-serif;cursor:pointer;position:sticky;bottom:16px;transition:all 0.2s;
+  letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 20px rgba(75,59,254,0.35);
+}
+.btn-onboard:disabled{opacity:0.3;cursor:not-allowed;box-shadow:none;}
+
+/* ══ SETOR PERSON CARD ══ */
+.person-card{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(75,59,254,0.06);border:1px solid rgba(75,59,254,0.15);
+  border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;
+}
+.person-avatar{
+  width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;font-family:'Rajdhani',sans-serif;font-weight:900;font-size:15px;
+  border:1px solid rgba(75,59,254,0.3);
+}
+
+/* ══ RESPONSIVE ══ */
+@media(min-width:768px){
+  .screen,.scroll-inner{max-width:500px;margin:0 auto;}
+  #app,#login,#onboard{max-width:none;}
+  #app .header,#app .bottom-nav,#app .scroll{max-width:none;}
+  .app-inner{max-width:500px;margin:0 auto;}
+  body{background:#0a0f22;}
+  body::after{
+    content:'';position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 40%, rgba(75,59,254,0.05) 0%, transparent 70%);
+  }
+  .setor-grid{grid-template-columns:1fr 1fr 1fr;}
+  .login-form{max-width:400px;}
+}
+@media(min-width:1200px){
+  .app-inner{max-width:600px;}
+}
+@media(max-width:380px){
+  .header{padding:8px 12px;}
+  .scroll{padding:12px 12px 88px;}
+  .nav-label{font-size:7px;}
+}
+
+/* ══ INTRO SCREEN ══ */
+#intro-screen{
+  position:fixed;inset:0;z-index:10000;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1),transform 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+#intro-screen.fade-out{opacity:0;transform:scale(1.04);pointer-events:none;}
+#intro-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.intro-grid{
+  position:absolute;inset:-20%;
+  background-image:linear-gradient(rgba(75,59,254,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(75,59,254,0.07) 1px,transparent 1px);
+  background-size:48px 48px;animation:gridParallax 12s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes gridParallax{0%{transform:translate(0,0) rotate(0deg);}100%{transform:translate(12px,8px) rotate(0.4deg);}}
+.intro-glow-1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(75,59,254,0.18) 0%,transparent 70%);top:-200px;right:-200px;animation:glowFloat1 8s ease-in-out infinite;pointer-events:none;}
+.intro-glow-2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(75,59,254,0.1) 0%,transparent 70%);bottom:-100px;left:-100px;animation:glowFloat2 10s ease-in-out infinite;pointer-events:none;}
+@keyframes glowFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,20px) scale(1.1);}}
+@keyframes glowFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-25px) scale(1.08);}}
+.intro-corner{position:absolute;width:60px;height:60px;pointer-events:none;}
+.intro-corner.tl{top:20px;left:20px;border-top:2px solid rgba(75,59,254,0.6);border-left:2px solid rgba(75,59,254,0.6);}
+.intro-corner.tr{top:20px;right:20px;border-top:2px solid rgba(75,59,254,0.6);border-right:2px solid rgba(75,59,254,0.6);}
+.intro-corner.bl{bottom:20px;left:20px;border-bottom:2px solid rgba(75,59,254,0.6);border-left:2px solid rgba(75,59,254,0.6);}
+.intro-corner.br{bottom:20px;right:20px;border-bottom:2px solid rgba(75,59,254,0.6);border-right:2px solid rgba(75,59,254,0.6);}
+.intro-scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(75,59,254,0.6),rgba(75,59,254,0.9),rgba(75,59,254,0.6),transparent);animation:scanSweep 4s linear infinite;pointer-events:none;box-shadow:0 0 20px rgba(75,59,254,0.4);}
+@keyframes scanSweep{0%{top:-4px;opacity:0;}5%{opacity:1;}95%{opacity:1;}100%{top:100%;opacity:0;}}
+.intro-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 28px;width:100%;max-width:540px;}
+.intro-logo-mark{
+  width:72px;height:72px;background:linear-gradient(135deg,var(--accent),#2a1fcc);border-radius:20px;
+  display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:28px;
+  box-shadow:0 0 40px rgba(75,59,254,0.5),0 0 80px rgba(75,59,254,0.2),inset 0 1px 0 rgba(255,255,255,0.15);
+  opacity:0;animation:logoPulse 2.5s ease-in-out infinite,logoAppear 0.6s 0.2s ease forwards;
+}
+@keyframes logoAppear{from{opacity:0;transform:scale(0.7) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 30px rgba(75,59,254,0.5),0 0 60px rgba(75,59,254,0.2);}50%{box-shadow:0 0 50px rgba(75,59,254,0.7),0 0 100px rgba(75,59,254,0.3);}}
+.intro-status{display:flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeSlideUp 0.5s 0.5s ease forwards;}
+.intro-status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:dotBlink 1s ease-in-out infinite;}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.intro-text-box{width:100%;background:rgba(17,18,50,0.7);border:1px solid rgba(75,59,254,0.25);border-radius:var(--radius-lg);padding:28px 28px;backdrop-filter:blur(12px);position:relative;opacity:0;animation:fadeSlideUp 0.6s 0.7s ease forwards;box-shadow:0 0 40px rgba(75,59,254,0.08),inset 0 1px 0 rgba(75,59,254,0.15);}
+.intro-text-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:16px 16px 0 0;}
+.intro-prompt-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(163,163,163,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.intro-prompt-label::before{content:'';width:16px;height:1px;background:rgba(75,59,254,0.5);}
+.intro-typed-text{font-family:'Share Tech Mono',monospace;font-size:clamp(15px,4vw,20px);color:var(--accent);line-height:1.5;min-height:1.5em;text-shadow:0 0 10px rgba(75,59,254,0.8),0 0 30px rgba(75,59,254,0.4);word-break:break-word;}
+.intro-cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:middle;box-shadow:0 0 8px rgba(75,59,254,0.9);animation:cursorBlink 0.7s step-end infinite;border-radius:1px;}
+@keyframes cursorBlink{0%,100%{opacity:1;}50%{opacity:0;}}
+.intro-progress-wrap{margin-top:18px;height:2px;background:rgba(75,59,254,0.1);border-radius:99px;overflow:hidden;}
+.intro-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:99px;width:0%;transition:width 0.4s ease;box-shadow:0 0 8px rgba(75,59,254,0.8);}
+.intro-skip{position:absolute;bottom:28px;right:28px;font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(163,163,163,0.4);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:1px solid rgba(163,163,163,0.15);padding:6px 12px;border-radius:6px;transition:all 0.2s;opacity:0;animation:fadeSlideUp 0.5s 1.2s ease forwards;z-index:3;}
+.intro-skip:hover{color:rgba(163,163,163,0.8);border-color:rgba(75,59,254,0.4);}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- ══ INTRO ══ -->
+<div id="intro-screen">
+  <canvas id="intro-canvas"></canvas>
+  <div class="intro-grid"></div>
+  <div class="intro-glow-1"></div>
+  <div class="intro-glow-2"></div>
+  <div class="intro-corner tl"></div>
+  <div class="intro-corner tr"></div>
+  <div class="intro-corner bl"></div>
+  <div class="intro-corner br"></div>
+  <div class="intro-scan"></div>
+  <div class="intro-center">
+    <div class="intro-logo-mark">⚡</div>
+    <div class="intro-status"><div class="intro-status-dot"></div>SISTEMA ONLINE · v2.0</div>
+    <div class="intro-text-box">
+      <div class="intro-prompt-label">AJUDA APRENDIZ · IA</div>
+      <div id="intro-typed" class="intro-typed-text"><span id="intro-cursor" class="intro-cursor"></span></div>
+      <div class="intro-progress-wrap"><div class="intro-progress-fill" id="intro-progress"></div></div>
+    </div>
+  </div>
+  <div class="intro-skip" id="intro-skip" onclick="skipIntro()">[ PULAR ]</div>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div class="screen active" id="login">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-logo">🎓</div>
+  <div class="login-title">Ajuda Aprendiz</div>
+  <div class="login-sub">PLATAFORMA DE APRENDIZADO PROFISSIONAL</div>
+  <div class="login-form">
+    <div class="field-group">
+      <div class="field-label">CPF</div>
+      <input class="field-input mono" id="inp-cpf" type="text" placeholder="000.000.000-00" maxlength="14"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Senha</div>
+      <input class="field-input" id="inp-senha" type="password" placeholder="••••••••"/>
+    </div>
+    <button class="btn-primary" onclick="goOnboard()">▶ ENTRAR COMO APRENDIZ</button>
+    <button class="btn-secondary" onclick="goMentor()">👨‍💼 Entrar como Mentor / Empresa</button>
+    <div class="login-hint">Primeiro acesso? <span onclick="goOnboard()">Cadastre-se grátis</span></div>
+  </div>
+</div>
+
+<!-- ══ ONBOARD ══ -->
+<div class="screen" id="onboard">
+  <div style="padding:28px 16px 100px;background:var(--bg);min-height:100vh;">
+    <div class="onboard-title tech-line mb-4">Escolha seu Setor</div>
+    <div class="onboard-sub">A IA vai personalizar seu aprendizado conforme a área selecionada.</div>
+    <div class="setor-grid" id="setor-grid"></div>
+    <button class="btn-onboard" id="btn-onboard" disabled onclick="finishOnboard()">Selecione um setor</button>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div class="screen" id="app">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text" id="header-title">APRENDIZ</span>
+    </div>
+    <div class="header-right">
+      <div class="xp-pill" id="header-xp">⚡ <span id="xp-total">710</span> XP</div>
+      <div class="notif-btn" id="notif-btn" onclick="toggleNotifs()">
+        🔔<div class="notif-badge" id="notif-badge">3</div>
+      </div>
+      <div class="avatar" id="header-avatar">JA</div>
+    </div>
+  </div>
+
+  <div class="notif-panel hidden" id="notif-panel">
+    <div class="flex justify-between items-center" style="padding:10px 14px 7px;">
+      <div class="fw-700 fs-12" style="letter-spacing:1px;text-transform:uppercase;">Notificações</div>
+      <span class="text-accent fw-700 fs-10" style="cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;" onclick="lerTodas()">Marcar lidas</span>
+    </div>
+    <div id="notif-list"></div>
+  </div>
+
+  <div class="scroll" id="main-scroll">
+
+    <!-- HOME -->
+    <div class="tab active" id="tab-home">
+      <div class="card-highlight" id="home-prog-card">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;margin-bottom:2px;letter-spacing:0.5px;">Olá, João! <span style="font-size:18px;">👋</span></div>
+        <div class="text-muted fs-11 mb-10" id="home-setor-label" style="letter-spacing:0.5px;">DEP. PESSOAL · <span class="streak-fire">5 🔥</span></div>
+        <div class="flex items-center gap-10 mb-10">
+          <div class="level-badge">LV 3 · TRAINEE</div>
+          <div style="flex:1;">
+            <div class="flex justify-between fs-10 text-muted mb-4"><span>XP para próx. nível</span><span class="text-accent">710 / 1000</span></div>
+            <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:71%;"></div></div>
+          </div>
+        </div>
+        <div id="ai-box"><div class="text-muted fs-12 mono" style="font-style:italic;">// Carregando plano personalizado...</div></div>
+        <div class="flex justify-between fs-10 mb-3 mt-12"><span class="text-muted">PROGRESSO GERAL</span><span class="text-accent fw-700">27%</span></div>
+        <div class="prog-wrap" style="height:5px;"><div class="prog-fill" style="width:27%;background:linear-gradient(90deg,var(--accent),var(--accent3));"></div></div>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="flex gap-8 mb-14">
+        <div class="card flex-1" style="text-align:center;padding:12px 6px;">
+          <div style="font-size:20px;margin-bottom:3px;">🎖️</div>
+          <div class="fw-700 fs-12">2</div><div class="text-muted fs-9">MÓDULOS</div>
+        </div>
+        <div class="card flex-1" style="text-align:center;padding:12px 6px;">
+          <div style="font-size:20px;margin-bottom:3px;">🔥</div>
+          <div class="fw-700 fs-12">5</div><div class="text-muted fs-9">STREAK</div>
+        </div>
+        <div class="card flex-1" style="text-align:center;padding:12px 6px;">
+          <div style="font-size:20px;margin-bottom:3px;">🏆</div>
+          <div class="fw-700 fs-12">#10</div><div class="text-muted fs-9">RANKING</div>
+        </div>
+        <div class="card flex-1" style="text-align:center;padding:12px 6px;">
+          <div style="font-size:20px;margin-bottom:3px;">⭐</div>
+          <div class="fw-700 fs-12">3</div><div class="text-muted fs-9">MEDALHAS</div>
+        </div>
+      </div>
+
+      <div id="home-cert-aviso"></div>
+
+      <div class="flex justify-between items-center mb-10">
+        <div class="section-title fs-14">🏆 Ranking</div>
+        <span class="text-accent fw-700 fs-11" style="cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;" onclick="goTab('ranking')">Ver todos →</span>
+      </div>
+      <div id="home-ranking"></div>
+
+      <div class="section-title mt-14 mb-8 fs-14">💡 Dica do Dia</div>
+      <div class="dica-hero" id="home-dica" onclick="nextDica()"></div>
+
+      <!-- Mini Game CTA -->
+      <div class="card mt-12 mb-0" style="background:linear-gradient(135deg,rgba(75,59,254,0.1),transparent);border-color:rgba(75,59,254,0.25);cursor:pointer;" onclick="abrirJogo()">
+        <div class="flex items-center gap-12">
+          <div style="font-size:32px;">🎮</div>
+          <div style="flex:1;">
+            <div class="fw-700 fs-14" style="font-family:'Rajdhani',sans-serif;letter-spacing:0.5px;">MINI GAME</div>
+            <div class="text-muted fs-11">Coletor de Conhecimento · Ganhe XP jogando!</div>
+          </div>
+          <div class="text-accent fw-700 fs-20">▶</div>
+        </div>
+      </div>
+
+      <div class="section-title mt-14 mb-8 fs-14">Seus Módulos</div>
+      <div id="home-modulos"></div>
+      <div style="text-align:center;margin:2px 0;">
+        <span class="text-accent fw-700 fs-12" style="cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;" onclick="goTab('modulos')">Ver todos →</span>
+      </div>
+    </div>
+
+    <!-- MÓDULOS -->
+    <div class="tab" id="tab-modulos">
+      <div class="section-title">Módulos de Aprendizado</div>
+      <div class="section-sub">Toque para abrir e estudar</div>
+      <div id="modulos-list"></div>
+    </div>
+
+    <!-- DETALHE MÓDULO -->
+    <div class="tab" id="tab-modulo-detalhe">
+      <div id="modulo-detalhe-content"></div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="tab" id="tab-ranking">
+      <div class="section-title">🏆 Ranking de Aprendizes</div>
+      <div class="section-sub">Estude mais para subir mais rápido</div>
+      <div style="background:linear-gradient(135deg,rgba(75,59,254,0.1),rgba(0,0,0,0.2));border:1px solid rgba(75,59,254,0.3);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;" class="flex items-center gap-10">
+        <div style="font-size:26px;">🔥</div>
+        <div style="flex:1;"><div class="fw-700 fs-13 mono">#10 POSIÇÃO</div><div class="text-muted fs-10">Faltam 270 XP para o Top 9!</div></div>
+        <div style="text-align:right;"><div style="font-size:22px;font-weight:900;color:var(--accent3);" class="mono">710</div><div class="text-muted fs-9">XP TOTAL</div></div>
+      </div>
+      <div class="flex gap-6 mb-14" id="rank-filtros">
+        <button class="btn-sm" onclick="setRankFiltro('geral',this)" style="flex:1;background:var(--accent);color:#fff;">🌎 Geral</button>
+        <button class="btn-sm" onclick="setRankFiltro('semanal',this)" style="flex:1;background:var(--card);color:var(--muted);border:1px solid var(--border2);">📅 Semanal</button>
+        <button class="btn-sm" onclick="setRankFiltro('setor',this)" style="flex:1;background:var(--card);color:var(--muted);border:1px solid var(--border2);">🏢 Setor</button>
+      </div>
+      <div class="flex items-end gap-6 mb-18" id="podio"></div>
+      <div class="label-section">TODOS OS APRENDIZES</div>
+      <div id="ranking-list"></div>
+    </div>
+
+    <!-- SETORES -->
+    <div class="tab" id="tab-setores">
+      <div class="section-title">🏢 Setores da Empresa</div>
+      <div class="section-sub">Cada setor tem seu especialista. Explore e aprenda!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="setores-grid"></div>
+    </div>
+
+    <!-- DETALHE SETOR -->
+    <div class="tab" id="tab-setor-detalhe">
+      <div id="setor-detalhe-content"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab" id="tab-quiz">
+      <div class="section-title">Quiz ✏️</div>
+      <div class="section-sub" id="quiz-sub"></div>
+      <div id="quiz-content"></div>
+    </div>
+
+    <!-- CERTIFICADOS -->
+    <div class="tab" id="tab-certif">
+      <div class="section-title">Meus Certificados 🎓</div>
+      <div class="section-sub">Conclua módulos para desbloquear e baixar</div>
+      <div id="certif-list"></div>
+    </div>
+
+    <!-- NOTIFICAÇÕES -->
+    <div class="tab" id="tab-notifs">
+      <div class="flex justify-between items-center mb-14">
+        <div class="section-title" id="notifs-titulo">🔔 Notificações</div>
+        <span class="text-accent fw-700 fs-10" style="cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;" onclick="lerTodas()">Ler todas</span>
+      </div>
+      <div id="notifs-list-full"></div>
+    </div>
+
+    <!-- CONFIG -->
+    <div class="tab" id="tab-config">
+      <div class="section-title" id="config-titulo">⚙️ Configurações</div>
+      <div class="mt-14">
+        <div class="label-section">🔔 NOTIFICAÇÕES DE ESTUDO</div>
+        <div class="card mb-14">
+          <div class="flex justify-between items-center mb-10">
+            <div><div class="fw-700 fs-13">Lembrete diário</div><div class="text-muted fs-10">Aviso para estudar todo dia</div></div>
+            <div class="toggle" id="toggle-notif" style="background:var(--accent);" onclick="toggleNotifConfig()"><div class="toggle-knob" style="left:21px;"></div></div>
+          </div>
+          <div id="notif-horarios">
+            <div class="label-section">HORÁRIO</div>
+            <div class="flex gap-6" id="horario-btns" style="flex-wrap:wrap;">
+              <button class="btn-sm" onclick="setHorario('07:00',this)" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">07:00</button>
+              <button class="btn-sm" onclick="setHorario('08:00',this)" style="background:var(--accent);color:#fff;">08:00</button>
+              <button class="btn-sm" onclick="setHorario('09:00',this)" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">09:00</button>
+              <button class="btn-sm" onclick="setHorario('19:00',this)" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">19:00</button>
+              <button class="btn-sm" onclick="setHorario('20:00',this)" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">20:00</button>
+            </div>
+            <div class="text-muted fs-10 mt-8" id="horario-label">✅ Lembrete ativo às 08:00</div>
+          </div>
+        </div>
+        <div class="label-section">💬 WHATSAPP</div>
+        <div class="card mb-14">
+          <div class="flex items-center gap-10 mb-10">
+            <div style="width:40px;height:40px;background:rgba(37,211,102,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;">💬</div>
+            <div style="flex:1;"><div class="fw-700 fs-13">Notificações WhatsApp</div><div class="text-muted fs-10" id="whats-status">Receba avisos direto no WhatsApp</div></div>
+          </div>
+          <button class="btn-sm w-full" id="btn-whats" onclick="abrirWhatsModal()" style="background:#25D366;color:#fff;padding:10px;font-size:11px;">💬 CONECTAR WHATSAPP</button>
+        </div>
+        <div class="label-section">👤 CONTA</div>
+        <div class="card">
+          <div class="flex items-center gap-10 mb-12">
+            <div class="avatar" style="width:42px;height:42px;font-size:14px;border-radius:10px;" id="config-avatar">JA</div>
+            <div><div class="fw-700 fs-14" id="config-nome">João Aprendiz</div><div class="text-muted fs-10" id="config-info">Dep. Pessoal · TechCorp Ltda</div></div>
+          </div>
+          <div class="flex gap-8">
+            <button class="btn-sm" style="flex:1;background:var(--card2);color:var(--muted);border:1px solid var(--border2);">Editar Perfil</button>
+            <button class="btn-sm" onclick="sair()" style="flex:1;background:rgba(224,48,74,0.15);color:#ff6b7a;border:1px solid rgba(224,48,74,0.25);">Sair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DICAS -->
+    <div class="tab" id="tab-dicas">
+      <div class="section-title">Dicas do Dia 💡</div>
+      <div class="section-sub">Toque para ver a próxima dica</div>
+      <div class="dica-hero" id="dica-hero" onclick="nextDica()"></div>
+      <div class="text-muted fs-11 mb-14" id="dica-counter" style="text-align:center;"></div>
+      <div class="label-section">TODAS AS DICAS</div>
+      <div id="dicas-list"></div>
+    </div>
+
+    <!-- MENTOR HOME -->
+    <div class="tab" id="tab-mentor-home">
+      <div class="section-title">Painel do Mentor 👨‍💼</div>
+      <div class="section-sub">Visão geral dos seus aprendizes</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;" id="mentor-stats"></div>
+      <div class="label-section" id="mentor-alerta-label"></div>
+      <div id="mentor-alertas"></div>
+      <div class="label-section mt-14">🌟 MELHORES DA SEMANA</div>
+      <div id="mentor-top"></div>
+    </div>
+
+    <!-- MENTOR ALUNOS -->
+    <div class="tab" id="tab-mentor-alunos">
+      <div class="section-title">Aprendizes 👥</div>
+      <div class="section-sub">Selecione para ver detalhes e enviar mensagem</div>
+      <div id="mentor-alunos-list"></div>
+      <div id="mentor-contato-box" class="hidden"></div>
+    </div>
+
+  </div><!-- /scroll -->
+
+  <div class="bottom-nav" id="bottom-nav"></div>
+
+</div><!-- /app -->
+
+<!-- ══ GAME CONTAINER ══ -->
+<div id="game-container">
+  <canvas id="gameCanvas"></canvas>
+  <div class="game-hud">
+    <div class="game-hud-item">VIDAS: <span id="g-vidas">❤️❤️❤️</span></div>
+    <div class="game-hud-item">SCORE: <span id="g-score">0</span></div>
+    <div class="game-hud-item">XP: <span id="g-xp">+0</span></div>
+    <div class="game-hud-item">FASE: <span id="g-fase">1</span></div>
+  </div>
+  <div class="game-controls">
+    <button class="game-btn" id="btn-left"
+      ontouchstart="event.preventDefault();keys.left=true"
+      ontouchend="event.preventDefault();keys.left=false"
+      onmousedown="keys.left=true" onmouseup="keys.left=false">◀</button>
+    <button class="game-btn jump-btn" id="btn-jump"
+      ontouchstart="event.preventDefault();gameJump()"
+      ontouchend="event.preventDefault()"
+      onmousedown="gameJump()">▲ PULAR</button>
+    <button class="game-btn" id="btn-right"
+      ontouchstart="event.preventDefault();keys.right=true"
+      ontouchend="event.preventDefault();keys.right=false"
+      onmousedown="keys.right=true" onmouseup="keys.right=false">▶</button>
+    <button class="game-btn danger" onclick="fecharJogo()">✕ SAIR</button>
+  </div>
+</div>
+
+<!-- MODAL CERTIFICADO -->
+<div class="modal-overlay hidden" id="modal-cert" onclick="fecharModal('cert')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="font-size:48px;text-align:center;margin-bottom:10px;" id="cert-icon"></div>
+    <div style="font-size:10px;letter-spacing:3px;text-align:center;font-weight:700;margin-bottom:10px;color:var(--accent3);" id="cert-cor-label">✦ AJUDA APRENDIZ ✦</div>
+    <div class="text-muted fs-11" style="text-align:center;margin-bottom:4px;">Certificado de Conclusão</div>
+    <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;text-align:center;margin-bottom:4px;letter-spacing:1px;">João Aprendiz</div>
+    <div style="font-size:14px;font-weight:700;text-align:center;margin-bottom:10px;" id="cert-mod-nome"></div>
+    <div id="cert-linha" style="height:1px;margin:0 auto 14px;background:linear-gradient(90deg,transparent,var(--accent),transparent);width:60%;"></div>
+    <div class="text-muted fs-11 mb-18" style="text-align:center;line-height:1.6;" id="cert-data"></div>
+    <div class="flex gap-8">
+      <button class="btn-sm" onclick="fecharModal('cert')" style="flex:1;background:var(--card2);color:var(--muted);padding:11px;">Fechar</button>
+      <button class="btn-sm" onclick="downloadCert()" style="flex:1;background:var(--accent);color:#fff;padding:11px;box-shadow:0 4px 14px rgba(75,59,254,0.35);">⬇ BAIXAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP -->
+<div class="modal-overlay hidden" id="modal-whats" onclick="fecharModal('whats')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="font-size:40px;text-align:center;margin-bottom:10px;">💬</div>
+    <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:4px;letter-spacing:1px;">CONECTAR WHATSAPP</div>
+    <div class="text-muted fs-12 mb-16" style="text-align:center;line-height:1.6;">Receba lembretes de estudo e notificações direto no WhatsApp!</div>
+    <div class="label-section">SEU NÚMERO</div>
+    <input class="field-input mb-6 mono" id="whats-num" type="tel" placeholder="(11) 99999-9999"/>
+    <div class="text-muted fs-10 mb-14">📌 Lembrete diário · Conquistas · Mensagem do mentor · Ranking</div>
+    <div class="flex gap-8">
+      <button class="btn-sm" onclick="fecharModal('whats')" style="flex:1;background:var(--card2);color:var(--muted);padding:11px;">Cancelar</button>
+      <button class="btn-sm" onclick="ativarWhats()" style="flex:1;background:#25D366;color:#fff;padding:11px;">✅ ATIVAR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DADOS
+// ══════════════════════════════════════════════════════════════
+const SETORES=[
+  {id:"rh",icon:"👥",nome:"Recursos Humanos",cor:"#6c8dff",desc:"Recrutamento, benefícios e gestão de pessoas",
+   person:{nome:"Maria Oliveira",cargo:"Analista de RH",av:"MO"},
+   topicos:["Folha de ponto","Benefícios e salários","Recrutamento","Clima organizacional","Onboarding"]},
+  {id:"dp",icon:"📑",nome:"Dep. Pessoal",cor:"#22d3a0",desc:"Contratos, férias, holerites e admissões",
+   person:{nome:"Carlos Henrique",cargo:"Assistente de DP",av:"CH"},
+   topicos:["Contrato de trabalho","Férias e 13º","Holerite","Admissão/Demissão","eSocial básico"]},
+  {id:"fin",icon:"💰",nome:"Financeiro",cor:"#4b3bfe",desc:"Contas a pagar/receber e fluxo de caixa",
+   person:{nome:"Fernanda Souza",cargo:"Analista Financeiro",av:"FS"},
+   topicos:["Contas a pagar","Contas a receber","Fluxo de caixa","Conciliação","Notas fiscais"]},
+  {id:"ctrl",icon:"📊",nome:"Controladoria",cor:"#a855f7",desc:"Orçamento, DRE, custos e indicadores",
+   person:{nome:"Lucas Andrade",cargo:"Controller",av:"LA"},
+   topicos:["DRE básico","Centro de custos","Orçamento","KPIs","Relatórios"]},
+  {id:"adm",icon:"🗂️",nome:"Administrativo",cor:"#f59e0b",desc:"Organização, compras e suporte operacional",
+   person:{nome:"Ricardo Alves",cargo:"Assistente Adm.",av:"RA"},
+   topicos:["Arquivos","Compras","Agenda","Patrimônio","Correspondências"]},
+  {id:"comercial",icon:"🤝",nome:"Comercial",cor:"#ff7f50",desc:"Prospecção, funil e atendimento",
+   person:{nome:"Bruno Castro",cargo:"Representante Comercial",av:"BC"},
+   topicos:["Funil de vendas","Atendimento","Proposta","Negociação","Pós-venda"]},
+  {id:"mkt",icon:"📣",nome:"Marketing",cor:"#e879f9",desc:"Comunicação, redes sociais e campanhas",
+   person:{nome:"Juliana Martins",cargo:"Analista de Marketing",av:"JM"},
+   topicos:["Redes sociais","Comunicação","Identidade visual","Campanhas","Relatório"]},
+  {id:"ti",icon:"💻",nome:"T.I.",cor:"#22d3ee",desc:"Suporte técnico, sistemas e segurança",
+   person:{nome:"Diego Ramos",cargo:"Analista de TI",av:"DR"},
+   topicos:["Suporte","Segurança digital","Sistemas","Help desk","Backup"]},
+  {id:"juridico",icon:"⚖️",nome:"Jurídico",cor:"#818cf8",desc:"Contratos, compliance e legislação",
+   person:{nome:"Ana Beatriz",cargo:"Assistente Jurídico",av:"AB"},
+   topicos:["Contratos","Legislação trabalhista","Compliance","LGPD","Documentação"]},
+  {id:"logistica",icon:"🚚",nome:"Logística",cor:"#fb923c",desc:"Estoque, expedição e suprimentos",
+   person:{nome:"Paulo Henrique",cargo:"Assistente de Logística",av:"PH"},
+   topicos:["Estoque","Expedição","Transportadoras","Inventário","Suprimentos"]},
+  {id:"producao",icon:"🏭",nome:"Produção",cor:"#34d399",desc:"Processos, qualidade e manutenção",
+   person:{nome:"Roberto Lima",cargo:"Assistente de Produção",av:"RL"},
+   topicos:["Processos","Qualidade","Manutenção","Segurança do trabalho","Lean"]},
+  {id:"cs",icon:"🎧",nome:"Atend. ao Cliente",cor:"#f472b6",desc:"SAC, NPS e relacionamento",
+   person:{nome:"Camila Nunes",cargo:"Atendente",av:"CN"},
+   topicos:["Comunicação","Reclamações","NPS","Scripts","Omnichannel"]},
+  {id:"contabil",icon:"🧾",nome:"Contabilidade",cor:"#60a5fa",desc:"Lançamentos, balancetes e obrigações",
+   person:{nome:"Tatiane Moura",cargo:"Assistente Contábil",av:"TM"},
+   topicos:["Lançamentos","Balancete","Obrigações","SPED","Conciliação"]},
+  {id:"compras",icon:"🛒",nome:"Compras",cor:"#84cc16",desc:"Cotações, fornecedores e contratos",
+   person:{nome:"Felipe Araújo",cargo:"Assistente de Compras",av:"FA"},
+   topicos:["Cotação","Fornecedores","Ordem de compra","Contratos","Avaliação"]},
+];
+
+const MODULOS=[
+  {id:"m1",icon:"🧠",title:"Fundamentos do Trabalho",desc:"Postura, responsabilidade e ética",progress:100,cor:"#4b3bfe",pts:420,
+   videos:[{t:"O que é ser profissional",d:"4:30"},{t:"Pontualidade",d:"3:15"},{t:"Comunicação no trabalho",d:"5:00"}],
+   formulas:["Confiança = Competência + Caráter","Resultado = Esforço × Foco"]},
+  {id:"m2",icon:"💬",title:"Comunicação Profissional",desc:"Falar, escutar e se relacionar",progress:40,cor:"#22d3a0",pts:210,
+   videos:[{t:"Verbal e não-verbal",d:"6:00"},{t:"Feedback",d:"4:45"}],
+   formulas:["Clareza = Mensagem simples + Escuta ativa"]},
+  {id:"m3",icon:"📋",title:"Organização e Produtividade",desc:"Tarefas, tempo e prioridades",progress:20,cor:"#6c8dff",pts:80,
+   videos:[{t:"Lista de tarefas",d:"3:50"},{t:"Pomodoro",d:"5:20"}],
+   formulas:["Prioridade = Urgência × Importância"]},
+  {id:"m4",icon:"🤝",title:"Trabalho em Equipe",desc:"Colaboração e respeito",progress:0,cor:"#f59e0b",pts:0,
+   videos:[{t:"Papel no time",d:"4:10"},{t:"Conflitos",d:"6:30"}],
+   formulas:["Equipe forte = Diversidade + Respeito"]},
+  {id:"m5",icon:"💡",title:"Resolução de Problemas",desc:"Pensar e agir em desafios",progress:0,cor:"#a855f7",pts:0,
+   videos:[{t:"Identificar problema",d:"5:00"},{t:"Pensar antes de agir",d:"3:30"}],
+   formulas:["Solução = Análise + Criatividade + Ação"]},
+];
+
+const RANKING=[
+  {pos:1,nome:"Ana Souza",setor:"Financeiro",pts:1840,badge:"🥇",av:"AS",streak:22},
+  {pos:2,nome:"Carlos Lima",setor:"RH",pts:1720,badge:"🥈",av:"CL",streak:18},
+  {pos:3,nome:"Mariana Costa",setor:"Comercial",pts:1610,badge:"🥉",av:"MC",streak:15},
+  {pos:4,nome:"Pedro Alves",setor:"TI",pts:1530,badge:"⭐",av:"PA",streak:14},
+  {pos:5,nome:"Juliana Neves",setor:"Jurídico",pts:1420,badge:"⭐",av:"JN",streak:12},
+  {pos:6,nome:"Rafael Dias",setor:"Logística",pts:1310,badge:"⭐",av:"RD",streak:10},
+  {pos:7,nome:"Fernanda Gomes",setor:"Marketing",pts:1200,badge:"⭐",av:"FG",streak:9},
+  {pos:8,nome:"Lucas Rocha",setor:"Administrativo",pts:1090,badge:"⭐",av:"LR",streak:7},
+  {pos:9,nome:"Beatriz Melo",setor:"Produção",pts:980,badge:"⭐",av:"BM",streak:6},
+  {pos:10,nome:"João Aprendiz",setor:"Dep. Pessoal",pts:710,badge:"🔥",av:"JA",streak:5,eu:true},
+  {pos:11,nome:"Camila Pires",setor:"Atendimento",pts:640,badge:"",av:"CP",streak:4},
+  {pos:12,nome:"Diego Faria",setor:"Controladoria",pts:520,badge:"",av:"DF",streak:3},
+];
+
+const DICAS=[
+  "💼 Chegue sempre 5 minutos antes. Pontualidade é o primeiro sinal de respeito.",
+  "📱 Evite o celular durante o trabalho — foco é o seu maior diferencial.",
+  "🙋 Perguntar é sinal de inteligência, não de fraqueza.",
+  "📝 Anote tudo. Memória falha; caderno não.",
+  "😊 Trate todos com respeito, do porteiro ao diretor.",
+  "📈 Cada tarefa bem feita é um passo no seu currículo.",
+  "🤝 Ofereça ajuda antes de ser pedido. Proatividade abre portas.",
+  "🎯 Foque em aprender, não só em cumprir tarefas.",
+];
+
+const NOTIFS=[
+  {id:1,tipo:"lembrete",titulo:"Hora de estudar! 📚",msg:"Você ainda não estudou hoje. Complete uma aula e mantenha seu streak!",hora:"09:00",lida:false,icon:"🔔"},
+  {id:2,tipo:"conquista",titulo:"Módulo concluído! 🎉",msg:"Você completou Fundamentos do Trabalho. Certificado disponível!",hora:"Ontem",lida:false,icon:"🏆"},
+  {id:3,tipo:"ranking",titulo:"Subiu no ranking! 🚀",msg:"Você subiu para a posição #10. Continue!",hora:"2 dias",lida:false,icon:"📈"},
+  {id:4,tipo:"mentor",titulo:"Mensagem do Mentor",msg:"Parabéns pelo progresso! Continue focado.",hora:"3 dias",lida:true,icon:"👨‍💼"},
+  {id:5,tipo:"lembrete",titulo:"Streak em risco! ⚠️",msg:"Estude hoje para não perder seus 5 dias!",hora:"4 dias",lida:true,icon:"🔥"},
+];
+
+const QUIZ=[
+  {q:"O que é mais importante no primeiro dia de trabalho?",opts:["Mostrar que sabe tudo","Chegar no horário e ser educado","Pedir aumento","Usar o celular bastante"],c:1},
+  {q:"Quando você não entende uma tarefa, o correto é:",opts:["Fazer do seu jeito","Ignorar a tarefa","Perguntar com respeito","Esperar alguém perceber"],c:2},
+  {q:"Para organizar suas tarefas no trabalho, você deve:",opts:["Fazer tudo ao mesmo tempo","Priorizar urgente e importante","Esperar o chefe lembrar","Fazer o mais fácil"],c:1},
+  {q:"Trabalho em equipe significa:",opts:["Fazer o trabalho dos outros","Colaborar e respeitar","Competir com colegas","Esperar os outros fazerem"],c:1},
+];
+
+const APRENDIZES=[
+  {id:"a1",nome:"João Aprendiz",setor:"Dep. Pessoal",pts:710,progresso:27,streak:5,modulos:1,status:"ativo",av:"JA",cor:"#4b3bfe"},
+  {id:"a2",nome:"Camila Pires",setor:"Atendimento",pts:640,progresso:20,streak:4,modulos:1,status:"ativo",av:"CP",cor:"#22d3a0"},
+  {id:"a3",nome:"Diego Faria",setor:"Financeiro",pts:520,progresso:12,streak:1,modulos:1,status:"alerta",av:"DF",cor:"#f59e0b"},
+  {id:"a4",nome:"Larissa Melo",setor:"RH",pts:390,progresso:8,streak:0,modulos:0,status:"inativo",av:"LM",cor:"#e0304a"},
+  {id:"a5",nome:"Bruno Costa",setor:"TI",pts:810,progresso:35,streak:8,modulos:2,status:"ativo",av:"BC",cor:"#22d3ee"},
+];
+
+// ══════════════════════════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════════════════════════
+let state={
+  tela:"login", tab:"home", modoMentor:false,
+  setorSel:null, notifs:[...NOTIFS],
+  dicaIdx:0, quizIdx:0, quizRespostas:[], quizFeito:false,
+  certModal:null, modAtivo:null, setorAtivo:null,
+  notifAtiva:true, whatsOk:false, horario:"08:00",
+  prevTab:"home", aprendizSel:null, aiMsg:"", aiLoad:false,
+  xp:710, level:3,
+};
+
+// CPF mask
+document.getElementById('inp-cpf').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>9) v=v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+  else if(v.length>6) v=v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+  else if(v.length>3) v=v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+  this.value=v;
+});
+
+// ══════════════════════════════════════════════════════════════
+// NAVEGAÇÃO
+// ══════════════════════════════════════════════════════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goOnboard(){showScreen('onboard');renderSetores();}
+function goMentor(){state.modoMentor=true;goApp();}
+function sair(){state.modoMentor=false;state.tab='home';showScreen('login');}
+
+function finishOnboard(){
+  if(!state.setorSel) return;
+  goApp();
+  carregarAI(state.setorSel);
+}
+
+function goApp(){
+  showScreen('app');
+  renderNav();
+  renderHome();
+  renderModulosList();
+  renderRanking();
+  renderSetoresGrid();
+  renderCertificados();
+  renderNotifs();
+  renderDicas();
+  renderQuiz();
+  if(state.modoMentor){
+    renderMentorHome();
+    renderMentorAlunos();
+    goTab('mentor-home');
+    document.getElementById('header-title').textContent='MENTOR';
+    document.getElementById('header-avatar').textContent='MT';
+    document.getElementById('notif-btn').classList.add('hidden');
+    document.getElementById('config-avatar').textContent='MT';
+    document.getElementById('config-nome').textContent='Mentor Silva';
+    document.getElementById('config-info').textContent='mentor@techcorp.com.br';
+    document.getElementById('config-titulo').textContent='⚙️ Config Mentor';
+  } else {
+    goTab('home');
+    document.getElementById('header-title').textContent='APRENDIZ';
+    document.getElementById('header-avatar').textContent='JA';
+    document.getElementById('notif-btn').classList.remove('hidden');
+  }
+  atualizarBadge();
+}
+
+function goTab(t){
+  state.prevTab=state.tab;
+  state.tab=t;
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('tab-'+t);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('nav-'+t);
+  if(nb) nb.classList.add('active');
+  document.getElementById('main-scroll').scrollTop=0;
+  document.getElementById('notif-panel').classList.add('hidden');
+}
+
+function voltar(){
+  state.modAtivo=null; state.setorAtivo=null;
+  goTab(state.prevTab==='modulo-detalhe'||state.prevTab==='setor-detalhe'?'home':state.prevTab);
+}
+
+// ══════════════════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════════════════
+function renderNav(){
+  const nav=document.getElementById('bottom-nav');
+  const itens=state.modoMentor
+    ?[{k:'mentor-home',ic:'🏠',l:'Painel'},{k:'mentor-alunos',ic:'👥',l:'Alunos'},{k:'ranking',ic:'🏆',l:'Rank'},{k:'config',ic:'⚙️',l:'Config'}]
+    :[{k:'home',ic:'🏠',l:'Início'},{k:'modulos',ic:'📚',l:'Módulos'},{k:'ranking',ic:'🏆',l:'Rank'},{k:'setores',ic:'🏢',l:'Setores'},{k:'quiz',ic:'✏️',l:'Quiz'},{k:'certif',ic:'🎓',l:'Cert.'},{k:'dicas',ic:'💡',l:'Dicas'},{k:'notifs',ic:'🔔',l:'Avisos'},{k:'config',ic:'⚙️',l:'Config'}];
+  nav.innerHTML=itens.map(n=>`<button class="nav-btn ${state.tab===n.k?'active':''}" id="nav-${n.k}" onclick="goTab('${n.k}')">
+    <span class="nav-icon">${n.ic}</span>
+    <span class="nav-label">${n.l}</span>
+  </button>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// SETORES ONBOARD
+// ══════════════════════════════════════════════════════════════
+function renderSetores(){
+  document.getElementById('setor-grid').innerHTML=SETORES.map(s=>`
+    <div class="setor-card ${state.setorSel===s.nome?'sel':''}" onclick="selSetor('${s.nome}','${s.cor}',this)">
+      <div class="setor-card-icon">${s.icon}</div>
+      <div class="setor-card-name">${s.nome}</div>
+      <div class="setor-person">${s.person.nome}</div>
+    </div>`).join('');
+}
+
+function selSetor(nome,cor,el){
+  state.setorSel=nome;
+  document.querySelectorAll('.setor-card').forEach(c=>{c.classList.remove('sel');c.style.background='';c.style.borderColor='';});
+  el.classList.add('sel');
+  const btn=document.getElementById('btn-onboard');
+  btn.disabled=false;
+  btn.textContent='▶ CONTINUAR COM '+nome.toUpperCase();
+}
+
+// ══════════════════════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════════════════════
+function renderHome(){
+  if(state.setorSel) document.getElementById('home-setor-label').innerHTML=state.setorSel.toUpperCase()+' · <span class="streak-fire">5 🔥</span>';
+  const cert=MODULOS.find(m=>m.progress===100);
+  const ca=document.getElementById('home-cert-aviso');
+  if(cert){ca.innerHTML=`<div style="background:rgba(75,59,254,0.07);border:1px solid rgba(75,59,254,0.25);border-radius:14px;padding:12px 13px;margin-bottom:10px;display:flex;align-items:center;gap:10px;">
+    <div style="font-size:26px;">${cert.icon}</div>
+    <div style="flex:1;"><div class="fw-700 fs-13">${cert.title}</div><div class="text-muted fs-10">Certificado disponível ✅</div></div>
+    <button class="btn-sm" onclick="abrirCert(MODULOS[0])" style="background:var(--accent);color:#fff;">Ver →</button>
+  </div>`;}
+  document.getElementById('home-ranking').innerHTML=RANKING.slice(0,3).map(r=>`<div class="rank-card mb-6">
+    <div style="font-size:16px;min-width:22px;text-align:center;">${r.badge}</div>
+    <div class="rank-av" style="background:rgba(75,59,254,0.12);border:1px solid rgba(75,59,254,0.2);">${r.av}</div>
+    <div style="flex:1;"><div class="fw-700 fs-12">${r.nome}</div><div class="text-muted fs-10">${r.setor}</div></div>
+    <div style="text-align:right;"><div class="fw-900 text-accent mono" style="font-size:13px;">${r.pts.toLocaleString()}</div><div class="text-muted fs-9">XP</div></div>
+  </div>`).join('');
+  document.getElementById('home-dica').innerHTML=`<div style="font-size:14px;font-weight:700;line-height:1.7;">${DICAS[state.dicaIdx]}</div><div class="text-muted fs-10 mt-8 mono">[ TOQUE PARA PRÓXIMA: ${state.dicaIdx+1}/${DICAS.length} ]</div>`;
+  document.getElementById('home-modulos').innerHTML=MODULOS.slice(0,3).map(m=>modCardHTML(m)).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// MÓDULOS
+// ══════════════════════════════════════════════════════════════
+function modCardHTML(m){
+  return `<div class="mod-card" onclick="abrirModulo('${m.id}')">
+    <div class="mod-icon" style="background:${m.cor}18;border:1px solid ${m.cor}33;">${m.icon}</div>
+    <div class="mod-info">
+      <div class="mod-title">${m.title}</div>
+      <div class="mod-desc">${m.desc}</div>
+      <div class="flex items-center gap-8">
+        <div class="prog-wrap" style="flex:1;height:4px;"><div class="prog-fill" style="width:${m.progress}%;background:${m.cor};box-shadow:0 0 6px ${m.cor}66;"></div></div>
+        <span class="mono" style="font-size:10px;font-weight:700;color:${m.cor};min-width:26px;text-align:right;">${m.progress}%</span>
+      </div>
+    </div>
+    <div class="mod-arrow">›</div>
+  </div>`;
+}
+
+function renderModulosList(){document.getElementById('modulos-list').innerHTML=MODULOS.map(m=>modCardHTML(m)).join('');}
+
+function abrirModulo(id){
+  state.modAtivo=MODULOS.find(m=>m.id===id);
+  state.prevTab=state.tab;
+  const m=state.modAtivo;
+  document.getElementById('modulo-detalhe-content').innerHTML=`
+    <div style="background:${m.cor}0e;border:1px solid ${m.cor}33;border-radius:16px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,${m.cor},transparent);"></div>
+      <div style="font-size:32px;margin-bottom:7px;">${m.icon}</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin-bottom:3px;letter-spacing:0.5px;">${m.title}</div>
+      <div class="text-muted fs-12 mb-12">${m.desc}</div>
+      <div class="flex justify-between fs-10 mb-4"><span class="text-muted">PROGRESSO</span><span style="color:${m.cor};font-weight:700;" class="mono">${m.progress}%</span></div>
+      <div class="prog-wrap" style="height:6px;"><div class="prog-fill" style="width:${m.progress}%;background:${m.cor};box-shadow:0 0 8px ${m.cor}88;"></div></div>
+      <div class="mt-10 fw-700 fs-12 mono" style="color:${m.cor};">+${m.pts} XP ACUMULADOS</div>
+    </div>
+    <button class="btn-sm mb-14" onclick="voltar()" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">← VOLTAR</button>
+    <div class="label-section">🎥 VÍDEOS DO MÓDULO</div>
+    ${m.videos.map(v=>`<div class="video-card">
+      <div class="play-btn">▶️</div>
+      <div style="flex:1;"><div class="fw-700 fs-12">${v.t}</div><div class="text-muted fs-10 mt-3">${v.d} min</div></div>
+      <div class="text-accent fs-11 fw-700">ASSISTIR →</div>
+    </div>`).join('')}
+    <div class="label-section mt-14">⚡ FÓRMULAS-CHAVE</div>
+    ${m.formulas.map(f=>`<div class="formula">${f}</div>`).join('')}
+    <div class="mt-14"><button class="btn-primary" onclick="goTab('quiz')">FAZER QUIZ DO MÓDULO ✏️</button></div>`;
+  goTab('modulo-detalhe');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RANKING
+// ══════════════════════════════════════════════════════════════
+function renderRanking(){
+  const top3=[RANKING[1],RANKING[0],RANKING[2]];
+  const heights=[96,120,80];
+  const pCors=["#a3a3a3","#4b3bfe","#cd7f32"];
+  document.getElementById('podio').innerHTML=top3.map((r,i)=>`
+    <div class="podium-block">
+      <div style="font-size:18px;margin-bottom:3px;">${r.badge}</div>
+      <div class="rank-av" style="width:38px;height:38px;background:rgba(75,59,254,0.1);border:1px solid rgba(75,59,254,0.2);font-size:12px;margin-bottom:4px;border-radius:8px;">${r.av}</div>
+      <div class="fw-700 fs-10 mono" style="text-align:center;margin-bottom:3px;">${r.nome.split(' ')[0]}</div>
+      <div class="podium-bar" style="height:${heights[i]}px;background:${pCors[i]}22;border:1px solid ${pCors[i]}44;">#${r.pos}</div>
+    </div>`).join('');
+  document.getElementById('ranking-list').innerHTML=RANKING.map(r=>`
+    <div class="rank-card ${r.eu?'me':''}">
+      <div style="font-size:${r.pos<=3?'16':'11'}px;font-weight:900;min-width:26px;text-align:center;color:${r.pos<=3?'#ffd600':'var(--muted)'};" class="mono">${r.pos<=3?r.badge:'#'+r.pos}</div>
+      <div class="rank-av" style="background:${r.eu?'rgba(75,59,254,0.2)':'rgba(255,255,255,0.06)'};border:1px solid ${r.eu?'rgba(75,59,254,0.4)':'var(--border2)'};">${r.av}</div>
+      <div style="flex:1;min-width:0;"><div class="fw-700 fs-12">${r.nome}${r.eu?'<span class="me-badge">VOCÊ</span>':''}</div><div class="text-muted fs-9 mono">${r.setor} · <span class="streak-fire">${r.streak}🔥</span></div></div>
+      <div style="text-align:right;"><div class="mono fw-900" style="font-size:13px;color:${r.eu?'var(--accent3)':'var(--text)'};">${r.pts.toLocaleString()}</div><div class="text-muted fs-9">XP</div></div>
+    </div>`).join('');
+}
+
+function setRankFiltro(f,btn){
+  document.querySelectorAll('#rank-filtros .btn-sm').forEach(b=>{b.style.background='var(--card)';b.style.color='var(--muted)';b.style.border='1px solid var(--border2)';});
+  btn.style.background='var(--accent)';btn.style.color='#fff';btn.style.border='none';
+}
+
+// ══════════════════════════════════════════════════════════════
+// SETORES COM PESSOAS
+// ══════════════════════════════════════════════════════════════
+function renderSetoresGrid(){
+  document.getElementById('setores-grid').innerHTML=SETORES.map(s=>`
+    <div style="background:var(--card);border:1px solid ${s.cor}22;border-radius:14px;padding:14px 11px;cursor:pointer;transition:all 0.2s;" onclick="abrirSetor('${s.id}')" onmouseover="this.style.borderColor='${s.cor}55';this.style.background='rgba(17,18,50,0.8)'" onmouseout="this.style.borderColor='${s.cor}22';this.style.background='var(--card)'">
+      <div style="font-size:22px;margin-bottom:5px;">${s.icon}</div>
+      <div class="fw-700 fs-11" style="line-height:1.3;margin-bottom:2px;">${s.nome}</div>
+      <div class="text-muted fs-9" style="margin-bottom:6px;">${s.person.nome}</div>
+      <div style="font-size:9px;color:${s.cor};font-weight:700;letter-spacing:0.5px;">${s.topicos.length} TÓPICOS →</div>
+    </div>`).join('');
+}
+
+function abrirSetor(id){
+  const s=SETORES.find(x=>x.id===id);
+  state.setorAtivo=s;
+  state.prevTab=state.tab;
+  document.getElementById('setor-detalhe-content').innerHTML=`
+    <div style="background:${s.cor}0e;border:1px solid ${s.cor}33;border-radius:16px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,${s.cor},transparent);"></div>
+      <div style="font-size:36px;margin-bottom:8px;">${s.icon}</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin-bottom:3px;letter-spacing:0.5px;">${s.nome}</div>
+      <div class="text-muted fs-12" style="line-height:1.6;">${s.desc}</div>
+    </div>
+    <div class="person-card mb-4">
+      <div class="person-avatar" style="background:${s.cor}18;border-color:${s.cor}33;color:${s.cor};">${s.person.av}</div>
+      <div>
+        <div class="fw-700 fs-13">${s.person.nome}</div>
+        <div class="text-muted fs-10">${s.person.cargo} · ${s.nome}</div>
+        <div style="font-size:9px;color:${s.cor};font-weight:700;margin-top:3px;">👤 ESPECIALISTA DO SETOR</div>
+      </div>
+    </div>
+    <button class="btn-sm mb-12" onclick="voltar()" style="background:var(--card2);color:var(--muted);border:1px solid var(--border2);">← VOLTAR</button>
+    <div class="label-section">📌 TÓPICOS DO SETOR</div>
+    ${s.topicos.map((t,i)=>`<div style="background:var(--card);border:1px solid var(--border2);border-radius:11px;padding:11px 12px;margin-bottom:7px;display:flex;align-items:center;gap:10px;transition:all 0.2s;" onmouseover="this.style.borderColor='${s.cor}44'" onmouseout="this.style.borderColor='var(--border2)'">
+      <div style="width:28px;height:28px;border-radius:8px;background:${s.cor}18;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:${s.cor};flex-shrink:0;" class="mono">${String(i+1).padStart(2,'0')}</div>
+      <div style="font-size:13px;font-weight:600;flex:1;">${t}</div>
+      <div style="font-size:10px;color:${s.cor};font-weight:700;">VER →</div>
+    </div>`).join('')}
+    <div style="background:rgba(75,59,254,0.06);border:1px solid rgba(75,59,254,0.18);border-radius:14px;padding:14px;margin-top:8px;">
+      <div class="fw-700 fs-12 mb-7 mono">// DICA DA IA PARA ESTE SETOR</div>
+      <div class="text-muted fs-12" style="line-height:1.6;">Profissionais de <strong style="color:${s.cor};">${s.nome}</strong> precisam de atenção aos detalhes e comunicação clara. Comece pelos tópicos básicos e avance no seu ritmo!</div>
+    </div>`;
+  goTab('setor-detalhe');
+}
+
+// ══════════════════════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════════════════════
+function renderQuiz(){
+  if(state.quizFeito){
+    const acertos=state.quizRespostas.filter(r=>r).length;
+    document.getElementById('quiz-sub').textContent='';
+    document.getElementById('quiz-content').innerHTML=`
+      <div style="text-align:center;padding:28px 12px;">
+        <div class="mono" style="font-size:56px;font-weight:900;color:${acertos>=3?'var(--success)':'var(--error)'};">${acertos}/${QUIZ.length}</div>
+        <div class="fw-700" style="font-size:16px;margin-bottom:5px;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">${acertos>=3?'🎉 PARABÉNS!':'📚 CONTINUE ESTUDANDO!'}</div>
+        <div class="text-muted fs-12 mb-20" style="line-height:1.6;">${acertos>=3?'Você foi muito bem! +'+acertos*50+' XP ganhos!':'Revise os módulos e tente novamente.'}</div>
+        <div style="background:${acertos>=3?'rgba(75,59,254,0.08)':'rgba(224,48,74,0.06)'};border:1px solid ${acertos>=3?'rgba(75,59,254,0.25)':'rgba(224,48,74,0.2)'};border-radius:14px;padding:14px;margin-bottom:18px;text-align:left;">
+          <div class="label-section mb-8">RESULTADO DETALHADO</div>
+          ${state.quizRespostas.map((r,i)=>`<div class="flex gap-10 items-center mb-7"><span style="font-size:13px;">${r?'✅':'❌'}</span><span class="text-muted fs-11">${QUIZ[i].q}</span></div>`).join('')}
+        </div>
+        <button class="btn-primary" onclick="resetQuiz()">REFAZER QUIZ 🔄</button>
+      </div>`;
+    return;
+  }
+  const q=QUIZ[state.quizIdx];
+  document.getElementById('quiz-sub').textContent=`PERGUNTA ${state.quizIdx+1} DE ${QUIZ.length}`;
+  document.getElementById('quiz-content').innerHTML=`
+    <div class="card" style="padding:18px;">
+      <div class="prog-wrap mb-14" style="height:4px;"><div class="prog-fill" style="width:${(state.quizIdx/QUIZ.length)*100}%;background:var(--accent);box-shadow:0 0 6px var(--glow);"></div></div>
+      <div class="fw-700 mb-14" style="font-size:15px;line-height:1.6;">${q.q}</div>
+      ${q.opts.map((opt,oi)=>{
+        let cls='quiz-opt';
+        const resp=state.quizRespostas[state.quizIdx];
+        if(resp!==undefined){cls+=' disabled';if(oi===q.c)cls+=' correct';else if(oi===resp)cls+=' wrong';}
+        return `<div class="${cls}" onclick="responder(${oi})">${opt}</div>`;
+      }).join('')}
+    </div>
+    ${state.quizRespostas[state.quizIdx]!==undefined?`<div class="flex gap-8 mt-12">
+      ${state.quizIdx<QUIZ.length-1?`<button class="btn-primary" onclick="proxPergunta()">PRÓXIMA PERGUNTA →</button>`:`<button class="btn-primary" onclick="finalizarQuiz()">VER RESULTADO 🏆</button>`}
+    </div>`:''}`;
+}
+
+function responder(oi){
+  if(state.quizRespostas[state.quizIdx]!==undefined) return;
+  state.quizRespostas[state.quizIdx]=oi;
+  const certo=oi===QUIZ[state.quizIdx].c;
+  if(certo){
+    ganharXP(50);
+    dispararParticulas('✅','+50 XP');
+  } else {
+    document.getElementById('quiz-content').classList.add('anim-shake');
+    setTimeout(()=>document.getElementById('quiz-content').classList.remove('anim-shake'),500);
+  }
+  renderQuiz();
+}
+
+function proxPergunta(){state.quizIdx++;renderQuiz();}
+function finalizarQuiz(){state.quizFeito=true;renderQuiz();}
+function resetQuiz(){state.quizIdx=0;state.quizRespostas=[];state.quizFeito=false;renderQuiz();}
+
+function ganharXP(amount){
+  state.xp+=amount;
+  document.getElementById('xp-total').textContent=state.xp;
+}
+
+function dispararParticulas(icon){
+  for(let i=0;i<5;i++){
+    const p=document.createElement('div');
+    p.className='particle';p.textContent=icon;
+    p.style.left=Math.random()*80+10+'vw';p.style.top='60vh';
+    p.style.animationDelay=i*0.1+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1200);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// CERTIFICADOS
+// ══════════════════════════════════════════════════════════════
+function renderCertificados(){
+  document.getElementById('certif-list').innerHTML=MODULOS.map(m=>`
+    <div class="cert-card ${m.progress<100?'cert-locked':''}" style="background:${m.cor}0a;border:1px solid ${m.cor}${m.progress===100?'33':'18'};cursor:${m.progress===100?'pointer':'default'};" onclick="${m.progress===100?`abrirCert(MODULOS.find(x=>x.id==='${m.id}')`:''}${m.progress===100?')':''}">
+      <div class="flex items-center gap-12">
+        <div style="font-size:28px;">${m.icon}</div>
+        <div style="flex:1;">
+          <div class="fw-700 fs-13">${m.title}</div>
+          <div class="text-muted fs-10 mono">${m.progress===100?'CONCLUÍDO ✅':m.progress+'% COMPLETO'}</div>
+        </div>
+        ${m.progress===100?`<button class="btn-sm" style="background:var(--accent);color:#fff;padding:8px 12px;">🎓 CERT.</button>`:'<div style="font-size:18px;opacity:0.4;">🔒</div>'}
+      </div>
+      ${m.progress>0&&m.progress<100?`<div class="prog-wrap mt-8" style="height:3px;"><div class="prog-fill" style="width:${m.progress}%;background:${m.cor};"></div></div>`:''}
+    </div>`).join('');
+}
+
+function abrirCert(m){
+  state.certModal=m;
+  document.getElementById('cert-icon').textContent=m.icon;
+  document.getElementById('cert-cor-label').style.color=m.cor;
+  document.getElementById('cert-mod-nome').textContent=m.title;
+  document.getElementById('cert-mod-nome').style.color=m.cor;
+  document.getElementById('cert-data').textContent=`Emitido em ${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}`;
+  document.getElementById('modal-cert').classList.remove('hidden');
+}
+
+function downloadCert(){
+  const m=state.certModal;
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#050c1a;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;color:#F5F5F5;padding:20px;}
+  .cert{max-width:780px;width:100%;background:linear-gradient(135deg,#111232,#0e152a);border:1.5px solid ${m.cor}44;border-radius:24px;padding:52px 60px;text-align:center;position:relative;overflow:hidden;}
+  .cert::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,${m.cor},transparent);}
+  .cert::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,${m.cor}12,transparent 60%);pointer-events:none;}
+  .brand{font-size:10px;letter-spacing:4px;color:${m.cor};margin-bottom:16px;font-weight:700;}
+  .tipo{font-size:12px;color:#666;margin-bottom:8px;letter-spacing:1px;}
+  .nome{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;margin-bottom:6px;letter-spacing:1px;}
+  .mod{font-size:18px;font-weight:700;color:${m.cor};margin-bottom:16px;}
+  .linha{width:200px;height:1px;background:linear-gradient(90deg,transparent,${m.cor},transparent);margin:0 auto 20px;}
+  .desc{font-size:12px;color:#666;line-height:1.8;max-width:500px;margin:0 auto 32px;}
+  .rodape{display:flex;align-items:center;justify-content:center;gap:48px;}
+  .ass-linha{width:120px;height:1px;background:rgba(255,255,255,0.1);margin:0 auto 7px;}
+  .ass-nome{font-size:10px;color:#777;font-weight:700;letter-spacing:0.5px;}
+  .ass-sub{font-size:9px;color:#444;}
+  .selo{width:56px;height:56px;background:${m.cor}18;border:1px solid ${m.cor}55;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .codigo{font-size:9px;color:#333;margin-top:28px;font-family:monospace;}
+  </style></head><body><div class="cert">
+  <div style="font-size:52px;margin-bottom:10px;">${m.icon}</div>
+  <div class="brand">✦ AJUDA APRENDIZ ✦</div>
+  <div class="tipo">CERTIFICADO DE CONCLUSÃO</div>
+  <div class="nome">João Aprendiz</div>
+  <div class="mod">${m.title}</div>
+  <div class="linha"></div>
+  <div class="desc">O aluno concluiu com êxito o módulo da plataforma Ajuda Aprendiz, demonstrando dedicação, aprendizado e desenvolvimento profissional dentro do setor estudado.</div>
+  <div class="rodape">
+    <div><div class="ass-linha"></div><div class="ass-nome">AJUDA APRENDIZ</div><div class="ass-sub">Plataforma de Aprendizado</div></div>
+    <div class="selo">🏆</div>
+    <div><div class="ass-linha"></div><div class="ass-nome">DATA DE EMISSÃO</div><div class="ass-sub">${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</div></div>
+  </div>
+  <div class="codigo">CÓDIGO: ${Math.random().toString(36).slice(2,12).toUpperCase()} · ajudaaprendiz.com.br/verificar</div>
+  </div></body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`Certificado-${m.title.replace(/ /g,'-')}.html`;a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════════════════════════════════════════
+// NOTIFICAÇÕES
+// ══════════════════════════════════════════════════════════════
+function renderNotifs(){
+  atualizarBadge();
+  document.getElementById('notif-list').innerHTML=state.notifs.map(n=>`
+    <div class="notif-item ${n.lida?'':'unread'}" onclick="lerNotif(${n.id})">
+      <div style="font-size:20px;flex-shrink:0;">${n.icon}</div>
+      <div style="flex:1;"><div class="fw-700 fs-12 mb-3">${n.titulo}</div><div class="text-muted fs-10" style="line-height:1.5;">${n.msg}</div><div class="text-muted fs-9 mt-3 mono">${n.hora}</div></div>
+      ${!n.lida?'<div class="notif-dot"></div>':''}
+    </div>`).join('');
+  const nl=state.notifs.filter(n=>!n.lida).length;
+  document.getElementById('notifs-titulo').innerHTML=`🔔 NOTIFICAÇÕES${nl>0?` <span style="font-size:11px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:99px;">${nl}</span>`:''}`;
+  document.getElementById('notifs-list-full').innerHTML=state.notifs.map(n=>`
+    <div class="card ${n.lida?'':'notif-item unread'} mb-8" style="cursor:pointer;display:flex;gap:10px;align-items:flex-start;" onclick="lerNotif(${n.id})">
+      <div style="font-size:24px;flex-shrink:0;">${n.icon}</div>
+      <div style="flex:1;"><div class="fw-700 fs-12 mb-3">${n.titulo}</div><div class="text-muted fs-11" style="line-height:1.55;">${n.msg}</div><div class="text-muted fs-9 mt-6 mono">${n.hora}</div></div>
+      ${!n.lida?'<div class="notif-dot" style="margin-top:4px;"></div>':''}
+    </div>`).join('');
+}
+
+function lerNotif(id){state.notifs=state.notifs.map(n=>n.id===id?{...n,lida:true}:n);renderNotifs();}
+function lerTodas(){state.notifs=state.notifs.map(n=>({...n,lida:true}));renderNotifs();}
+function toggleNotifs(){document.getElementById('notif-panel').classList.toggle('hidden');}
+function atualizarBadge(){
+  const n=state.notifs.filter(x=>!x.lida).length;
+  const b=document.getElementById('notif-badge');
+  if(b){b.textContent=n;b.style.display=n>0?'flex':'none';}
+}
+
+// ══════════════════════════════════════════════════════════════
+// DICAS
+// ══════════════════════════════════════════════════════════════
+function renderDicas(){
+  const dEl=document.getElementById('dica-hero');
+  if(dEl) dEl.innerHTML=`<div style="font-size:15px;font-weight:700;line-height:1.7;">${DICAS[state.dicaIdx]}</div><div class="text-muted fs-10 mt-8 mono">[ TOQUE PARA PRÓXIMA ]</div>`;
+  const hDica=document.getElementById('home-dica');
+  if(hDica) hDica.innerHTML=`<div style="font-size:14px;font-weight:700;line-height:1.7;">${DICAS[state.dicaIdx]}</div><div class="text-muted fs-10 mt-8 mono">[ TOQUE PARA PRÓXIMA: ${state.dicaIdx+1}/${DICAS.length} ]</div>`;
+  const dc=document.getElementById('dica-counter');
+  if(dc) dc.textContent=`${state.dicaIdx+1} / ${DICAS.length}`;
+  const dl=document.getElementById('dicas-list');
+  if(dl) dl.innerHTML=DICAS.map((d,i)=>`<div class="dica-small ${i===state.dicaIdx?'active':''}" onclick="selDica(${i})">${d}</div>`).join('');
+}
+
+function nextDica(){state.dicaIdx=(state.dicaIdx+1)%DICAS.length;renderDicas();}
+function selDica(i){state.dicaIdx=i;renderDicas();}
+
+// ══════════════════════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════════════════════
+function toggleNotifConfig(){
+  state.notifAtiva=!state.notifAtiva;
+  const t=document.getElementById('toggle-notif');
+  t.style.background=state.notifAtiva?'var(--accent)':'rgba(255,255,255,0.1)';
+  t.querySelector('.toggle-knob').style.left=state.notifAtiva?'21px':'3px';
+  document.getElementById('notif-horarios').style.display=state.notifAtiva?'block':'none';
+}
+function setHorario(h,btn){
+  state.horario=h;
+  document.querySelectorAll('#horario-btns .btn-sm').forEach(b=>{b.style.background='var(--card2)';b.style.color='var(--muted)';b.style.border='1px solid var(--border2)';});
+  btn.style.background='var(--accent)';btn.style.color='#fff';btn.style.border='none';
+  document.getElementById('horario-label').textContent=`✅ Lembrete ativo às ${h}`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// WHATSAPP
+// ══════════════════════════════════════════════════════════════
+function abrirWhatsModal(){document.getElementById('modal-whats').classList.remove('hidden');}
+function ativarWhats(){
+  state.whatsOk=true;
+  const num=document.getElementById('whats-num').value||'(11) 99999-9999';
+  document.getElementById('whats-status').textContent=`✅ Conectado: ${num}`;
+  const btn=document.getElementById('btn-whats');
+  btn.textContent='✅ WHATSAPP CONECTADO';btn.style.background='#075E54';
+  fecharModal('whats');
+  state.notifs.unshift({id:Date.now(),tipo:'conquista',titulo:'WhatsApp conectado! 💬',msg:`Você vai receber lembretes no número ${num}`,hora:'Agora',lida:false,icon:'💬'});
+  renderNotifs();
+}
+
+// ══════════════════════════════════════════════════════════════
+// MODAIS
+// ══════════════════════════════════════════════════════════════
+function fecharModal(id){document.getElementById('modal-'+id).classList.add('hidden');}
+
+// ══════════════════════════════════════════════════════════════
+// MENTOR
+// ══════════════════════════════════════════════════════════════
+function renderMentorHome(){
+  const ativos=APRENDIZES.filter(a=>a.status==='ativo').length;
+  const alertas=APRENDIZES.filter(a=>a.status!=='ativo').length;
+  const media=Math.round(APRENDIZES.reduce((s,a)=>s+a.progresso,0)/APRENDIZES.length);
+  document.getElementById('mentor-stats').innerHTML=
+    [[ativos,'ATIVOS','#22d3a0','✅'],[alertas,'ATENÇÃO','#f59e0b','⚠️'],[media+'%','PROGRESSO','#4b3bfe','📊']].map(([v,l,c,ic])=>`
+    <div class="stat-mini" style="border-color:${c}22;">
+      <div style="font-size:18px;margin-bottom:3px;">${ic}</div>
+      <div class="mono" style="font-size:20px;font-weight:900;color:${c};">${v}</div>
+      <div class="text-muted fs-9">${l}</div>
+    </div>`).join('');
+  const alertasList=APRENDIZES.filter(a=>a.status!=='ativo');
+  document.getElementById('mentor-alerta-label').textContent=alertasList.length?'⚠️ PRECISAM DE ATENÇÃO':'';
+  document.getElementById('mentor-alertas').innerHTML=alertasList.map(a=>`
+    <div style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;">
+      <div class="rank-av" style="background:${a.cor}22;">${a.av}</div>
+      <div style="flex:1;"><div class="fw-700 fs-12">${a.nome}</div><div class="text-muted fs-10">${a.status==='inativo'?'Sem atividade':'Progresso baixo'} · <span class="mono">${a.progresso}%</span></div></div>
+      <button class="btn-sm" onclick="selecionarAprendiz('${a.id}')" style="background:#f59e0b;color:#000;">CONTATAR</button>
+    </div>`).join('');
+  document.getElementById('mentor-top').innerHTML=APRENDIZES.filter(a=>a.status==='ativo').sort((a,b)=>b.pts-a.pts).map(a=>`
+    <div class="card flex items-center gap-10 mb-7 p-12">
+      <div class="rank-av" style="background:${a.cor}22;">${a.av}</div>
+      <div style="flex:1;"><div class="fw-700 fs-12">${a.nome}</div><div class="text-muted fs-10">${a.setor} · <span class="streak-fire">${a.streak}🔥</span></div></div>
+      <div style="text-align:right;"><div class="mono fw-900 fs-13" style="color:${a.cor};">${a.pts} XP</div><div class="text-muted fs-9">${a.progresso}%</div></div>
+    </div>`).join('');
+}
+
+function renderMentorAlunos(){
+  document.getElementById('mentor-alunos-list').innerHTML=APRENDIZES.map(a=>{
+    const sCor={ativo:'#22d3a0',alerta:'#f59e0b',inativo:'#e0304a'}[a.status];
+    const sLabel={ativo:'ATIVO',alerta:'ATENÇÃO',inativo:'INATIVO'}[a.status];
+    return `<div class="card mb-8" style="cursor:pointer;border-color:${state.aprendizSel?.id===a.id?a.cor+'66':'var(--border2)'};" onclick="selecionarAprendiz('${a.id}')">
+      <div class="flex items-center gap-10 mb-8">
+        <div class="rank-av" style="width:40px;height:40px;background:${a.cor}22;font-size:13px;border-radius:9px;">${a.av}</div>
+        <div style="flex:1;"><div class="fw-700 fs-13">${a.nome}</div><div class="text-muted fs-10">${a.setor}</div></div>
+        <div class="aprendiz-status" style="background:${sCor}18;color:${sCor};border:1px solid ${sCor}33;">${sLabel}</div>
+      </div>
+      <div class="flex gap-14 mb-8">
+        ${[[a.pts+' XP','⭐'],[a.modulos+' mód','📚'],[a.streak+'d','🔥'],[a.progresso+'%','📊']].map(([v,ic])=>`<div style="text-align:center;"><div class="text-muted fs-10">${ic}</div><div class="fw-700 fs-11 mono">${v}</div></div>`).join('')}
+      </div>
+      <div class="prog-wrap" style="height:3px;"><div class="prog-fill" style="width:${a.progresso}%;background:${a.cor};box-shadow:0 0 6px ${a.cor}66;"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function selecionarAprendiz(id){
+  state.aprendizSel=APRENDIZES.find(a=>a.id===id);
+  renderMentorAlunos();
+  const a=state.aprendizSel;
+  const box=document.getElementById('mentor-contato-box');
+  box.classList.remove('hidden');
+  box.innerHTML=`<div style="background:rgba(75,59,254,0.06);border:1px solid rgba(75,59,254,0.2);border-radius:14px;padding:16px;margin-top:4px;">
+    <div class="fw-700 fs-13 mb-4 mono">// MENSAGEM PARA ${a.nome.split(' ')[0].toUpperCase()}</div>
+    <div class="text-muted fs-11 mb-8">SUGESTÃO DA IA:</div>
+    <div class="mentor-msg-box" id="ai-sugestao">🤖 Gerando mensagem personalizada...</div>
+    <textarea id="mentor-txt" placeholder="Edite ou escreva sua mensagem..."></textarea>
+    <div class="flex gap-6 mt-8">
+      <button class="btn-sm" onclick="usarSugestaoAI()" style="background:rgba(75,59,254,0.15);color:var(--text);flex:1;padding:10px;">USAR IA</button>
+      <button class="btn-sm" onclick="enviarMensagem()" style="background:var(--accent);color:#fff;flex:2;padding:10px;box-shadow:0 4px 12px rgba(75,59,254,0.3);">📤 ENVIAR</button>
+      <button class="btn-sm" style="background:#25D366;color:#fff;flex:1;padding:10px;">💬 WA</button>
+    </div>
+  </div>`;
+  if(state.modoMentor) goTab('mentor-alunos');
+  carregarAIMentor(a);
+}
+
+function usarSugestaoAI(){
+  const s=document.getElementById('ai-sugestao');
+  if(s&&document.getElementById('mentor-txt')) document.getElementById('mentor-txt').value=s.textContent.replace('🤖 Gerando mensagem personalizada...','');
+}
+
+function enviarMensagem(){
+  const t=document.getElementById('mentor-txt');
+  if(!t||!t.value.trim()) return;
+  const enviado=document.createElement('div');
+  enviado.className='text-muted fs-11 mt-8 mono';
+  enviado.style.color='var(--success)';
+  enviado.textContent='✅ MENSAGEM ENVIADA!';
+  document.getElementById('mentor-contato-box').appendChild(enviado);
+  setTimeout(()=>enviado.remove(),2500);
+}
+
+// ══════════════════════════════════════════════════════════════
+// IA
+// ══════════════════════════════════════════════════════════════
+async function carregarAI(setor){
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:
+        `Você é tutor do app "Ajuda Aprendiz" para jovens aprendizes no Brasil. Setor: "${setor}".
+Gere mensagem de boas-vindas personalizada (2 frases) e 3 módulos recomendados.
+Responda SOMENTE JSON válido sem markdown: {"msg":"...","mods":["Mod 1","Mod 2","Mod 3"]}`
+      }]})
+    });
+    const d=await res.json();
+    const txt=d.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim();
+    const p=JSON.parse(txt);
+    document.getElementById('ai-box').innerHTML=`
+      <div class="fs-12 mb-10" style="color:rgba(240,240,255,0.75);line-height:1.7;font-style:italic;">${p.msg}</div>
+      <div class="label-section">RECOMENDADO PARA VOCÊ</div>
+      ${p.mods.map((m,i)=>`<div style="background:rgba(75,59,254,0.07);border:1px solid rgba(75,59,254,0.18);border-radius:8px;padding:7px 11px;margin-bottom:5px;font-size:12px;font-weight:700;" class="mono"><span class="text-accent" style="margin-right:6px;">${String(i+1).padStart(2,'0')}.</span>${m}</div>`).join('')}`;
+  }catch{
+    document.getElementById('ai-box').innerHTML=`<div class="text-muted fs-12 mono">// Bem-vindo ao ${setor}! Comece pelos módulos básicos.</div>`;
+  }
+}
+
+async function carregarAIMentor(aprendiz){
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:
+        `Gere uma mensagem motivacional curta (2-3 frases) para um mentor enviar ao aprendiz:
+Nome: ${aprendiz.nome}, Setor: ${aprendiz.setor}, Progresso: ${aprendiz.progresso}%, Streak: ${aprendiz.streak} dias, Status: ${aprendiz.status}.
+Responda apenas a mensagem, sem aspas.`
+      }]})
+    });
+    const d=await res.json();
+    const txt=d.content[0]?.text||'Continue se dedicando! Cada dia de estudo é um passo importante na sua carreira.';
+    const el=document.getElementById('ai-sugestao');
+    if(el) el.textContent=txt;
+    state.aiMsg=txt;
+  }catch{
+    const el=document.getElementById('ai-sugestao');
+    if(el) el.textContent='Continue se dedicando! Cada dia de estudo é um passo importante na sua carreira.';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// MINI GAME — RESPONSIVO + TOUCH
+// ══════════════════════════════════════════════════════════════
+let gameLoop=null;
+let keys={left:false,right:false};
+let gameState={};
+
+function abrirJogo(){
+  document.getElementById('game-container').classList.add('active');
+  initGame();
+}
+
+function fecharJogo(){
+  document.getElementById('game-container').classList.remove('active');
+  if(gameLoop) cancelAnimationFrame(gameLoop);
+  ganharXP(gameState.score||0);
+  keys={left:false,right:false};
+}
+
+function gameJump(){
+  if(gameState.player&&gameState.player.onGround){
+    gameState.player.vy=-14;
+    gameState.player.onGround=false;
+  }
+}
+
+function initGame(){
+  const canvas=document.getElementById('gameCanvas');
+  const ctx=canvas.getContext('2d');
+
+  function resize(){
+    canvas.width=canvas.offsetWidth||window.innerWidth;
+    canvas.height=canvas.offsetHeight||(window.innerHeight-120);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const W=canvas.width, H=canvas.height;
+
+  gameState={
+    score:0,xp:0,lives:3,fase:1,gameOver:false,win:false,
+    player:{x:50,y:H-80,w:28,h:36,vx:0,vy:0,onGround:false,color:'#4b3bfe',invincible:0},
+    platforms:[
+      {x:0,y:H-40,w:W+200,h:40,color:'#111232'},
+      {x:Math.min(150,W*0.3),y:H-120,w:100,h:12,color:'#1a1e4a'},
+      {x:Math.min(280,W*0.55),y:H-170,w:90,h:12,color:'#1a1e4a'},
+      {x:Math.min(60,W*0.1),y:H-210,w:80,h:12,color:'#1a1e4a'},
+      {x:Math.min(380,W*0.7),y:H-240,w:110,h:12,color:'#1a1e4a'},
+    ],
+    coins:[
+      {x:Math.min(170,W*0.35),y:H-148,w:18,h:18,collected:false,val:10},
+      {x:Math.min(210,W*0.42),y:H-148,w:18,h:18,collected:false,val:10},
+      {x:Math.min(300,W*0.58),y:H-198,w:18,h:18,collected:false,val:20},
+      {x:Math.min(340,W*0.65),y:H-198,w:18,h:18,collected:false,val:20},
+      {x:Math.min(80,W*0.15),y:H-238,w:18,h:18,collected:false,val:30},
+      {x:Math.min(120,W*0.22),y:H-238,w:18,h:18,collected:false,val:30},
+      {x:Math.min(400,W*0.75),y:H-268,w:18,h:18,collected:false,val:50},
+      {x:Math.min(440,W*0.82),y:H-268,w:18,h:18,collected:false,val:50},
+    ],
+    enemies:[
+      {x:200,y:H-80,w:26,h:26,vx:-1.5,color:'#e0304a',alive:true},
+      {x:350,y:H-80,w:26,h:26,vx:1.2,color:'#e0304a',alive:true},
+    ],
+    particles:[],
+    camX:0,
+    worldW:Math.max(W+200,600),
+  };
+
+  // Keyboard
+  function onKeyDown(e){
+    if(e.key==='ArrowLeft'||e.key==='a') keys.left=true;
+    if(e.key==='ArrowRight'||e.key==='d') keys.right=true;
+    if((e.key==='ArrowUp'||e.key===' '||e.key==='w')&&gameState.player.onGround){
+      gameState.player.vy=-14;gameState.player.onGround=false;
+    }
+    if(e.key===' ') e.preventDefault();
+  }
+  function onKeyUp(e){
+    if(e.key==='ArrowLeft'||e.key==='a') keys.left=false;
+    if(e.key==='ArrowRight'||e.key==='d') keys.right=false;
+  }
+  document.addEventListener('keydown',onKeyDown);
+  document.addEventListener('keyup',onKeyUp);
+
+  function update(){
+    const g=gameState,p=g.player;
+    if(g.gameOver||g.win) return;
+
+    // Adaptive canvas
+    if(canvas.offsetWidth!==canvas.width||canvas.offsetHeight!==canvas.height) resize();
+
+    if(keys.left) p.vx=-3.5;
+    else if(keys.right) p.vx=3.5;
+    else p.vx*=0.75;
+
+    p.vy+=0.65;
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.invincible>0) p.invincible--;
+    if(p.x<0) p.x=0;
+    if(p.x>g.worldW-p.w) p.x=g.worldW-p.w;
+
+    p.onGround=false;
+    for(const pl of g.platforms){
+      if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>pl.y&&p.y+p.h<pl.y+pl.h+10&&p.vy>=0){
+        p.y=pl.y-p.h;p.vy=0;p.onGround=true;
+      }
+    }
+    if(p.y>canvas.height+60){
+      g.lives--;updateHUD();
+      if(g.lives<=0){g.gameOver=true;return;}
+      p.x=50;p.y=canvas.height-80;p.vx=0;p.vy=0;p.invincible=60;
+    }
+    for(const c of g.coins){
+      if(!c.collected&&rectsOverlap(p,c)){
+        c.collected=true;g.score+=c.val;g.xp+=c.val;spawnParticle(c.x,c.y,'⭐');updateHUD();
+      }
+    }
+    for(const e of g.enemies){
+      if(!e.alive) continue;
+      e.x+=e.vx;
+      if(e.x<0||e.x>g.worldW-e.w) e.vx*=-1;
+      if(rectsOverlap(p,e)&&p.vy>0&&p.y+p.h<e.y+e.h/2){
+        e.alive=false;p.vy=-8;g.score+=100;spawnParticle(e.x,e.y,'💥');updateHUD();
+      } else if(rectsOverlap(p,e)&&p.invincible===0){
+        g.lives--;p.invincible=80;updateHUD();
+        if(g.lives<=0) g.gameOver=true;
+      }
+    }
+    g.camX=Math.max(0,Math.min(p.x-canvas.width/3,g.worldW-canvas.width));
+    if(g.coins.every(c=>c.collected)) g.win=true;
+    g.particles=g.particles.filter(pt=>{pt.life--;pt.y-=1.5;return pt.life>0;});
+  }
+
+  function rectsOverlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+  function spawnParticle(x,y,icon){gameState.particles.push({x,y,icon,life:30});}
+
+  function updateHUD(){
+    document.getElementById('g-vidas').textContent='❤️'.repeat(Math.max(0,gameState.lives))||'💀';
+    document.getElementById('g-score').textContent=gameState.score;
+    document.getElementById('g-xp').textContent='+'+gameState.xp;
+    document.getElementById('g-fase').textContent=gameState.fase;
+  }
+
+  function draw(){
+    const W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#050c1a');sky.addColorStop(1,'#0d1230');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+
+    // Grid
+    ctx.strokeStyle='rgba(75,59,254,0.06)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    const cx=gameState.camX;
+    ctx.save();ctx.translate(-cx,0);
+
+    for(const pl of gameState.platforms){
+      ctx.fillStyle=pl.color;ctx.fillRect(pl.x,pl.y,pl.w,pl.h);
+      ctx.strokeStyle='rgba(75,59,254,0.3)';ctx.lineWidth=1;ctx.strokeRect(pl.x,pl.y,pl.w,pl.h);
+    }
+
+    for(const c of gameState.coins){
+      if(c.collected) continue;
+      const t=Date.now()/400;
+      ctx.save();ctx.translate(c.x+c.w/2,c.y+c.h/2+Math.sin(t)*3);
+      ctx.fillStyle='#ffd600';ctx.shadowColor='#ffd600';ctx.shadowBlur=10;
+      ctx.beginPath();ctx.arc(0,0,c.w/2,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#000';ctx.font='bold 9px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('✦',0,0);ctx.restore();
+    }
+
+    for(const e of gameState.enemies){
+      if(!e.alive) continue;
+      ctx.fillStyle=e.color;ctx.shadowColor=e.color;ctx.shadowBlur=12;ctx.fillRect(e.x,e.y,e.w,e.h);
+      ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('👾',e.x+e.w/2,e.y+e.h/2+5);
+    }
+    ctx.shadowBlur=0;
+
+    const p=gameState.player;
+    if(p.invincible===0||Math.floor(p.invincible/6)%2===0){
+      ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=16;ctx.fillRect(p.x,p.y,p.w,p.h);
+      ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='18px sans-serif';ctx.textAlign='center';
+      ctx.fillText('🧑‍💼',p.x+p.w/2,p.y+p.h-2);
+    }
+
+    for(const pt of gameState.particles){
+      ctx.globalAlpha=pt.life/30;ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText(pt.icon,pt.x+cx,pt.y);
+    }
+    ctx.globalAlpha=1;ctx.restore();
+
+    if(gameState.gameOver){
+      ctx.fillStyle='rgba(0,0,0,0.8)';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#e0304a';ctx.shadowColor='#e0304a';ctx.shadowBlur=20;
+      ctx.font='bold 32px Rajdhani,monospace';ctx.textAlign='center';ctx.fillText('GAME OVER',W/2,H/2-20);
+      ctx.shadowBlur=0;ctx.fillStyle='#888';ctx.font='13px Exo\\ 2,sans-serif';
+      ctx.fillText('SCORE: '+gameState.score+'  |  Feche para voltar',W/2,H/2+20);
+    }
+
+    if(gameState.win){
+      ctx.fillStyle='rgba(0,0,0,0.85)';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#22d3a0';ctx.shadowColor='#22d3a0';ctx.shadowBlur=24;
+      ctx.font='bold 28px Rajdhani,monospace';ctx.textAlign='center';ctx.fillText('🏆 FASE COMPLETA!',W/2,H/2-25);
+      ctx.shadowBlur=0;ctx.fillStyle='#ffd600';ctx.font='14px Exo\\ 2,sans-serif';
+      ctx.fillText('+'+gameState.xp+' XP GANHOS!  Score: '+gameState.score,W/2,H/2+10);
+      ctx.fillStyle='#888';ctx.font='11px Exo\\ 2,sans-serif';
+      ctx.fillText('Feche para coletar seu XP',W/2,H/2+36);
+    }
+  }
+
+  function tick(){update();draw();gameLoop=requestAnimationFrame(tick);}
+  updateHUD();tick();
+}
+
+// ══════════════════════════════════════════════════════════════
+// INTRO ANIMATION ENGINE
+// ══════════════════════════════════════════════════════════════
+(function(){
+  const phrases=[
+    "Bem-vindo ao futuro...",
+    "Carregando sua experiência...",
+    "Iniciando sistema de aprendizado...",
+    "Prepare-se para o desafio.",
+    "A mente evolui através do conhecimento."
+  ];
+  let currentPhrase=0,currentChar=0,isDeleting=false,isPaused=false;
+  let typingTimer=null,introEnded=false;
+  const typedEl=document.getElementById('intro-typed');
+  const progressEl=document.getElementById('intro-progress');
+  const introScreen=document.getElementById('intro-screen');
+
+  const canvas=document.getElementById('intro-canvas');
+  const ctx2=canvas.getContext('2d');
+  let particles=[],animFrame;
+
+  function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resizeCanvas();
+  window.addEventListener('resize',resizeCanvas);
+
+  function createParticle(){
+    return{x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,size:Math.random()*2+0.5,opacity:Math.random()*0.6+0.1,pulse:Math.random()*Math.PI*2,pulseSpeed:0.02+Math.random()*0.03,color:Math.random()>0.7?'163,163,163':'75,59,254'};
+  }
+  for(let i=0;i<80;i++) particles.push(createParticle());
+
+  function drawParticles(){
+    ctx2.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<100){ctx2.beginPath();ctx2.strokeStyle=`rgba(75,59,254,${0.06*(1-dist/100)})`;ctx2.lineWidth=0.5;ctx2.moveTo(particles[i].x,particles[i].y);ctx2.lineTo(particles[j].x,particles[j].y);ctx2.stroke();}
+      }
+    }
+    particles.forEach(p=>{
+      p.pulse+=p.pulseSpeed;
+      const alpha=p.opacity*(0.6+0.4*Math.sin(p.pulse));
+      ctx2.beginPath();ctx2.arc(p.x,p.y,p.size,0,Math.PI*2);ctx2.fillStyle=`rgba(${p.color},${alpha})`;ctx2.fill();
+      if(p.color==='75,59,254'&&p.size>1.5){ctx2.beginPath();ctx2.arc(p.x,p.y,p.size*3,0,Math.PI*2);ctx2.fillStyle=`rgba(75,59,254,${alpha*0.15})`;ctx2.fill();}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0) p.x=canvas.width;if(p.x>canvas.width) p.x=0;
+      if(p.y<0) p.y=canvas.height;if(p.y>canvas.height) p.y=0;
+    });
+    if(!introEnded) animFrame=requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // Audio
+  let audioCtx=null;
+  function getAudioCtx(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return audioCtx;}
+  function playTypeSound(){
+    const ac=getAudioCtx();if(!ac) return;
+    try{const osc=ac.createOscillator(),gain=ac.createGain();osc.connect(gain);gain.connect(ac.destination);osc.frequency.value=800+Math.random()*400;osc.type='square';gain.gain.setValueAtTime(0.03,ac.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.04);osc.start(ac.currentTime);osc.stop(ac.currentTime+0.04);}catch(e){}
+  }
+
+  function updateProgress(){progressEl.style.width=((currentPhrase)/phrases.length*100)+'%';}
+
+  function typeStep(){
+    if(introEnded) return;
+    const phrase=phrases[currentPhrase];
+    if(isPaused){isPaused=false;isDeleting=true;typingTimer=setTimeout(typeStep,80);return;}
+    if(isDeleting){
+      currentChar--;
+      if(currentChar<0){currentChar=0;isDeleting=false;currentPhrase++;updateProgress();
+        if(currentPhrase>=phrases.length){progressEl.style.width='100%';setTimeout(launchApp,600);return;}
+        typingTimer=setTimeout(typeStep,300);return;
+      }
+      typedEl.innerHTML=phrases[currentPhrase].slice(0,currentChar)+'<span class="intro-cursor"></span>';
+      typingTimer=setTimeout(typeStep,28);return;
+    }
+    currentChar++;
+    typedEl.innerHTML=phrase.slice(0,currentChar)+'<span class="intro-cursor"></span>';
+    playTypeSound();
+    if(currentChar>=phrase.length){isPaused=true;typingTimer=setTimeout(typeStep,currentPhrase===phrases.length-1?1400:1000);return;}
+    const ch=phrase[currentChar-1];
+    const delay=(ch==='.'||ch==='!'||ch==='?')?220:(ch===','?140:55+Math.random()*30);
+    typingTimer=setTimeout(typeStep,delay);
+  }
+
+  setTimeout(typeStep,1400);updateProgress();
+
+  function launchApp(){
+    if(introEnded) return;
+    introEnded=true;introScreen.classList.add('fade-out');
+    setTimeout(()=>{introScreen.style.display='none';cancelAnimationFrame(animFrame);},850);
+  }
+
+  window.skipIntro=function(){clearTimeout(typingTimer);launchApp();};
+  setTimeout(()=>{
+    introScreen.addEventListener('click',function handler(){clearTimeout(typingTimer);launchApp();introScreen.removeEventListener('click',handler);});
+  },2000);
+})();
+</script>
+</body>
+</html>
